@@ -183,6 +183,37 @@
   },
 
   "registerPage": {
+    "payment": {
+      "transferTo": "Transferir a",
+      "currencyNote": "Moneda: {currency}. Asegúrate de que el importe transferido coincida con el precio del plan seleccionado, cuando corresponda.",
+      "dataUnavailable": "Datos bancarios no disponibles",
+      "trainerBankMissing": "El entrenador {trainer} no tiene datos bancarios disponibles.",
+      "referenceLabel": "Referencia de transferencia bancaria / Código de transacción",
+      "referencePlaceholder": "Introduce la referencia de la transferencia",
+      "receiptLabel": "Imagen del comprobante de transferencia",
+      "receiptPreviewAlt": "Vista previa del comprobante",
+      "changeReceipt": "Cambiar comprobante",
+      "uploadReceipt": "Subir imagen del comprobante",
+      "receiptHint": "JPG, PNG o WEBP · Máximo 5 MB"
+    },
+    "success": {
+      "heading": "Enviado correctamente",
+      "activeBody": "Tu cuenta está activa y lista para usar.",
+      "trainerPendingBody": "Tu cuenta ha sido creada y está pendiente de que {trainer} verifique tu transferencia desde su panel de control.",
+      "statusLabel": "Estado de la cuenta",
+      "pendingTrainerApproval": "Pendiente de aprobación del entrenador",
+      "countryLabel": "País de pago",
+      "referenceLabel": "Referencia"
+    },
+    "buttons": {
+      "back": "Volver",
+      "submitting": "Enviando...",
+      "submitForApproval": "Enviar para aprobación",
+      "goToLogin": "Ir al inicio de sesión",
+      "creating": "Creando cuenta...",
+      "createAccount": "Crear cuenta",
+      "continueToPayment": "Continuar al pago"
+    },
     "title": "Únete a la <span class='text-orange-600'>Élite</span>",
     "hasAccount": "¿Ya tienes una cuenta?",
     "signIn": "Inicia sesión",
@@ -194,10 +225,69 @@
       "password": "Crear contraseña",
       "searchTrainer": "Buscar por nombre...",
       "specialty": "Especialidad (ej. Fuerza, Pilates)",
-      "selectPlan": "Seleccionar plan"
+      "selectPlan": "Seleccionar plan",
+      "country": "País",
+      "state": "Estado",
+      "region": "Región",
+      "selectCountryFirst": "Primero selecciona un país",
+      "phone": "Número de teléfono"
+    },
+    "countries": {
+      "Australia": "Australia",
+      "Chile": "Chile",
+      "Taiwan": "Taiwán"
+    },
+    "regions": {
+
+      "New South Wales": "Nueva Gales del Sur",
+      "Victoria": "Victoria",
+      "Queensland": "Queensland",
+      "Western Australia": "Australia Occidental",
+      "South Australia": "Australia Meridional",
+      "Tasmania": "Tasmania",
+      "Northern Territory": "Territorio del Norte",
+      "ACT": "Territorio de la Capital Australiana",
+
+      "Taipei": "Taipéi",
+      "New Taipei": "Nuevo Taipéi",
+      "Taoyuan": "Taoyuan",
+      "Taichung": "Taichung",
+      "Tainan": "Tainan",
+      "Kaohsiung": "Kaohsiung",
+      "Keelung": "Keelung",
+      "Hsinchu": "Hsinchu",
+      "Chiayi": "Chiayi",
+      "Changhua": "Changhua",
+      "Nantou": "Nantou",
+      "Yunlin": "Yunlin",
+      "Pingtung": "Pingtung",
+      "Yilan": "Yilan",
+      "Hualien": "Hualien",
+      "Taitung": "Taitung",
+      "Penghu": "Islas Pescadores (Penghu)",
+      "Kinmen": "Kinmen",
+      "Lienchiang": "Lienchiang",
+
+      "Arica y Parinacota": "Arica y Parinacota",
+      "Tarapacá": "Tarapacá",
+      "Antofagasta": "Antofagasta",
+      "Atacama": "Atacama",
+      "Coquimbo": "Coquimbo",
+      "Valparaíso": "Valparaíso",
+      "Metropolitana": "Región Metropolitana",
+      "O'Higgins": "O'Higgins",
+      "Maule": "Maule",
+      "Ñuble": "Ñuble",
+      "Biobío": "Biobío",
+      "Araucanía": "La Araucanía",
+      "Los Ríos": "Los Ríos",
+      "Los Lagos": "Los Lagos",
+      "Aysén": "Aysén",
+      "Magallanes": "Magallanes"
     },
     "labels": {
       "gender": "Identificación de género",
+      "location": "Ubicación",
       "findTrainer": "Encuentra a tu Entrenador",
       "membership": "Nivel de membresía"
     },

@@ -22,7 +22,7 @@
       { "name": "Maria Lopez", "image":"/trainers/images1.jpg", "role": "Weight Loss Expert", "quote": "I can create custom plans and track progress effortlessly. My clients love it!" },
       { "name": "Alex Chen", "image":"/trainers/images.jpg", "role": "Bodybuilding Coach", "quote": "The best tool I've used for managing training programs and payments seamlessly." }
     ]
-  },
+  }, 
   "finalCta": {
     "titlePre": "Ready to Scale Your",
     "titleHighlight": "Fitness Business?",
@@ -181,11 +181,100 @@
     }
   },
   "registerPage": {
+    "payment": {
+      "transferTo": "Transfer to",
+      "currencyNote": "Currency: {currency}. Make sure the transferred amount matches your selected membership price, where applicable.",
+      "dataUnavailable": "Bank details unavailable",
+      "trainerBankMissing": "Trainer {trainer} has no bank details available.",
+      "referenceLabel": "Bank transfer reference / transaction code",
+      "referencePlaceholder": "Enter the transfer reference",
+      "receiptLabel": "Transfer receipt image",
+      "receiptPreviewAlt": "Transfer receipt preview",
+      "changeReceipt": "Change receipt",
+      "uploadReceipt": "Upload receipt picture",
+      "receiptHint": "JPG, PNG or WEBP · Maximum 5 MB"
+    },
+    "success": {
+      "heading": "Successfully submitted",
+      "activeBody": "Your account is active and ready to use.",
+      "trainerPendingBody": "Your account has been created and is waiting for {trainer} to verify your transfer in their dashboard.",
+      "statusLabel": "Account status",
+      "pendingTrainerApproval": "Pending trainer approval",
+      "countryLabel": "Payment country",
+      "referenceLabel": "Reference"
+    },
+    "buttons": {
+      "back": "Back",
+      "submitting": "Submitting...",
+      "submitForApproval": "Submit for approval",
+      "goToLogin": "Go to login",
+      "creating": "Creating account...",
+      "createAccount": "Create account",
+      "continueToPayment": "Continue to payment"
+    },
+    "countries": {
+      "Australia": "Australia",
+      "Chile": "Chile",
+      "Taiwan": "Taiwan"
+    },
+    "regions": {
+      "New South Wales": "New South Wales",
+      "Victoria": "Victoria",
+      "Queensland": "Queensland",
+      "Western Australia": "Western Australia",
+      "South Australia": "South Australia",
+      "Tasmania": "Tasmania",
+      "Northern Territory": "Northern Territory",
+      "ACT": "Australian Capital Territory",
+
+      "Taipei": "Taipei",
+      "New Taipei": "New Taipei",
+      "Taoyuan": "Taoyuan",
+      "Taichung": "Taichung",
+      "Tainan": "Tainan",
+      "Kaohsiung": "Kaohsiung",
+      "Keelung": "Keelung",
+      "Hsinchu": "Hsinchu",
+      "Chiayi": "Chiayi",
+      "Changhua": "Changhua",
+      "Nantou": "Nantou",
+      "Yunlin": "Yunlin",
+      "Pingtung": "Pingtung",
+      "Yilan": "Yilan",
+      "Hualien": "Hualien",
+      "Taitung": "Taitung",
+      "Penghu": "Penghu",
+      "Kinmen": "Kinmen",
+      "Lienchiang": "Lienchiang",
+
+      "Arica y Parinacota": "Arica and Parinacota",
+      "Tarapacá": "Tarapacá",
+      "Antofagasta": "Antofagasta",
+      "Atacama": "Atacama",
+      "Coquimbo": "Coquimbo",
+      "Valparaíso": "Valparaíso",
+      "Metropolitana": "Metropolitan Region",
+      "O'Higgins": "O'Higgins",
+      "Maule": "Maule",
+      "Ñuble": "Ñuble",
+      "Biobío": "Biobío",
+      "Araucanía": "Araucanía",
+      "Los Ríos": "Los Ríos",
+      "Los Lagos": "Los Lagos",
+      "Aysén": "Aysén",
+      "Magallanes": "Magallanes"
+    },
     "title": "Join the <span class='text-orange-600'>Elite</span>",
     "hasAccount": "Already have an account?",
     "signIn": "Sign in",
     "roles": { "trainee": "Trainee", "trainer": "Trainer" },
     "placeholders": {
+      
+      "country": "Country",
+      "state": "State",
+      "region": "Region",
+      "selectCountryFirst": "Select a country first",
+      "phone": "Phone number",
       "firstName": "First Name",
       "lastName": "Last Name",
       "email": "Email Address",
@@ -196,6 +285,7 @@
     },
     "labels": {
       "gender": "Gender Identification",
+      "location": "Location",
       "findTrainer": "Find your Trainer",
       "membership": "Membership Level"
     },
