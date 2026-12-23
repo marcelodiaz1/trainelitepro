@@ -2,7 +2,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
 import { createClient } from "@supabase/supabase-js";
+
 import {
   CreditCard,
   DollarSign,
@@ -23,6 +25,8 @@ const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 );
+
+type Language = "en" | "es" | "zh-TW";
 
 type Payment = {
   id: string;
@@ -50,7 +54,152 @@ type PaymentRow = Payment & {
   recipient?: UserProfile;
 };
 
+const translations = {
+  en: {
+    payments: "Payments",
+    subtitle: "Payment submissions and account payment history.",
+    refresh: "Refresh payments",
+    totalPayments: "Total Payments",
+    pending: "Pending",
+    approved: "Approved",
+    paymentHistory: "Payment History",
+    accountSubmissions: "Account payment submissions",
+    search: "Search customer or reference...",
+    allStatuses: "All Statuses",
+    pendingApproval: "Pending Approval",
+    rejected: "Rejected",
+    confirmed: "Confirmed",
+    failed: "Failed",
+    cancelled: "Cancelled",
+    active: "Active",
+    unknown: "Unknown",
+    status: "Status",
+    customer: "Customer",
+    recipient: "Recipient",
+    paymentReference: "Payment Reference",
+    date: "Date",
+    country: "Country",
+    noEmail: "No email",
+    noCustomer: "Unknown customer",
+    unableToLoad: "Unable to load payments",
+    noPayments: "No payments found",
+    paymentsCouldNotLoad: "Payments could not be loaded",
+    checkError: "Check the error above and your Supabase permissions.",
+    changeSearch: "Try changing your search or status filter.",
+    showing: "Showing",
+    to: "to",
+    of: "of",
+    paymentsLabel: "payments",
+    previousPage: "Previous page",
+    nextPage: "Next page",
+    loginRequired: "You must be logged in to view payments.",
+    accessDenied:
+      "Only administrators and trainers can access this payments page.",
+    loadError: "Unable to load payment records.",
+  },
+
+  es: {
+    payments: "Pagos",
+    subtitle: "Envíos de pagos e historial de pagos de la cuenta.",
+    refresh: "Actualizar pagos",
+    totalPayments: "Total de pagos",
+    pending: "Pendientes",
+    approved: "Aprobados",
+    paymentHistory: "Historial de pagos",
+    accountSubmissions: "Pagos enviados a la cuenta",
+    search: "Buscar cliente o referencia...",
+    allStatuses: "Todos los estados",
+    pendingApproval: "Pendiente de aprobación",
+    rejected: "Rechazado",
+    confirmed: "Confirmado",
+    failed: "Fallido",
+    cancelled: "Cancelado",
+    active: "Activo",
+    unknown: "Desconocido",
+    status: "Estado",
+    customer: "Cliente",
+    recipient: "Destinatario",
+    paymentReference: "Referencia de pago",
+    date: "Fecha",
+    country: "País",
+    noEmail: "Sin correo electrónico",
+    noCustomer: "Cliente desconocido",
+    unableToLoad: "No se pudieron cargar los pagos",
+    noPayments: "No se encontraron pagos",
+    paymentsCouldNotLoad: "No se pudieron cargar los pagos",
+    checkError: "Revisa el error anterior y los permisos de Supabase.",
+    changeSearch: "Prueba cambiando la búsqueda o el filtro de estado.",
+    showing: "Mostrando",
+    to: "a",
+    of: "de",
+    paymentsLabel: "pagos",
+    previousPage: "Página anterior",
+    nextPage: "Página siguiente",
+    loginRequired: "Debes iniciar sesión para ver los pagos.",
+    accessDenied:
+      "Solo los administradores y entrenadores pueden acceder a esta página de pagos.",
+    loadError: "No se pudieron cargar los registros de pagos.",
+  },
+
+  "zh-TW": {
+    payments: "付款管理",
+    subtitle: "付款提交資料與帳戶付款紀錄。",
+    refresh: "重新整理付款資料",
+    totalPayments: "付款總數",
+    pending: "待處理",
+    approved: "已核准",
+    paymentHistory: "付款紀錄",
+    accountSubmissions: "帳戶付款提交資料",
+    search: "搜尋客戶或轉帳編號...",
+    allStatuses: "所有狀態",
+    pendingApproval: "待審核",
+    rejected: "已拒絕",
+    confirmed: "已確認",
+    failed: "失敗",
+    cancelled: "已取消",
+    active: "啟用",
+    unknown: "未知",
+    status: "狀態",
+    customer: "客戶",
+    recipient: "收款人",
+    paymentReference: "付款編號",
+    date: "日期",
+    country: "國家",
+    noEmail: "沒有電子郵件",
+    noCustomer: "未知客戶",
+    unableToLoad: "無法載入付款資料",
+    noPayments: "找不到付款資料",
+    paymentsCouldNotLoad: "無法載入付款資料",
+    checkError: "請檢查上方錯誤訊息及 Supabase 權限設定。",
+    changeSearch: "請嘗試修改搜尋內容或狀態篩選條件。",
+    showing: "顯示",
+    to: "至",
+    of: "/",
+    paymentsLabel: "筆付款",
+    previousPage: "上一頁",
+    nextPage: "下一頁",
+    loginRequired: "請先登入以查看付款資料。",
+    accessDenied: "只有管理員和教練可以存取此付款管理頁面。",
+    loadError: "無法載入付款紀錄。",
+  },
+};
+
+type TranslationKey = keyof typeof translations.en;
+
 export default function PaymentsPage() {
+  const pathname = usePathname();
+
+const routeLocale = pathname.split("/").filter(Boolean)[0]?.toLowerCase();
+
+const language: Language =
+  routeLocale === "es"
+    ? "es"
+    : routeLocale === "zh" || routeLocale === "zh-tw"
+      ? "zh-TW"
+      : "en";
+
+  const t = translations[language];
+
   const [payments, setPayments] = useState<PaymentRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -76,10 +225,9 @@ export default function PaymentsPage() {
       if (authError) throw authError;
 
       if (!user) {
-        throw new Error("You must be logged in to view payments.");
+        throw new Error(t.loginRequired);
       }
 
-      // Verify current account role.
       const { data: profile, error: profileError } = await supabase
         .from("users")
         .select("id, role")
@@ -92,13 +240,9 @@ export default function PaymentsPage() {
       const isTrainer = profile?.role === "trainer";
 
       if (!isAdmin && !isTrainer) {
-        throw new Error(
-          "Only administrators and trainers can access this payments page."
-        );
+        throw new Error(t.accessDenied);
       }
 
-      // Admins see all records.
-      // Trainers see only records addressed to their own account.
       let query = supabase
         .from("account_payment_submissions")
         .select(`
@@ -128,7 +272,6 @@ export default function PaymentsPage() {
 
       const records = (paymentData || []) as Payment[];
 
-      // Retrieve related payer and recipient profiles.
       const userIds = Array.from(
         new Set(
           records
@@ -176,12 +319,12 @@ export default function PaymentsPage() {
         error: err,
       });
 
-      setError(err?.message || "Unable to load payment records.");
+      setError(err?.message || t.loadError);
       setPayments([]);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     fetchPayments();
@@ -254,7 +397,7 @@ export default function PaymentsPage() {
       .filter(Boolean)
       .join(" ");
 
-    return name || payment.payer?.email || "Unknown customer";
+    return name || payment.payer?.email || t.noCustomer;
   };
 
   const getRecipientName = (payment: PaymentRow) => {
@@ -290,7 +433,20 @@ export default function PaymentsPage() {
   };
 
   const formatStatus = (status: string) => {
-    return (status || "unknown").replace(/_/g, " ").toUpperCase();
+    const normalized = (status || "unknown").toLowerCase();
+
+    const statusTranslations: Record<string, string> = {
+      pending: t.pending,
+      pending_approval: t.pendingApproval,
+      approved: t.approved,
+      rejected: t.rejected,
+      confirmed: t.confirmed,
+      failed: t.failed,
+      cancelled: t.cancelled,
+      active: t.active,
+    };
+
+    return statusTranslations[normalized] || normalized.replace(/_/g, " ").toUpperCase();
   };
 
   const formatDate = (date: string | null) => {
@@ -300,7 +456,14 @@ export default function PaymentsPage() {
 
     if (Number.isNaN(parsed.getTime())) return "—";
 
-    return parsed.toLocaleDateString(undefined, {
+    const locale =
+      language === "zh-TW"
+        ? "zh-TW"
+        : language === "es"
+          ? "es-ES"
+          : "en-US";
+
+    return parsed.toLocaleDateString(locale, {
       year: "numeric",
       month: "short",
       day: "numeric",
@@ -333,11 +496,11 @@ export default function PaymentsPage() {
           <div>
             <h1 className="text-3xl md:text-4xl font-extrabold italic uppercase flex items-center gap-3 tracking-tighter">
               <CreditCard className="text-orange-500" />
-              Payments
+              {t.payments}
             </h1>
 
             <p className="text-slate-500 text-sm mt-2">
-              Payment submissions and account payment history.
+              {t.subtitle}
             </p>
           </div>
 
@@ -346,7 +509,8 @@ export default function PaymentsPage() {
             onClick={fetchPayments}
             disabled={loading}
             className="p-3 bg-[#111] border border-slate-800 rounded-xl hover:bg-slate-800 transition disabled:opacity-50"
-            title="Refresh payments"
+            title={t.refresh}
+            aria-label={t.refresh}
           >
             <RefreshCw
               size={20}
@@ -359,14 +523,14 @@ export default function PaymentsPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
           <SummaryCard
-            title="Total Payments"
+            title={t.totalPayments}
             value={loading ? "—" : payments.length}
             icon={Receipt}
             color="text-orange-500"
           />
 
           <SummaryCard
-            title="Pending"
+            title={t.pending}
             value={
               loading
                 ? "—"
@@ -381,7 +545,7 @@ export default function PaymentsPage() {
           />
 
           <SummaryCard
-            title="Approved"
+            title={t.approved}
             value={
               loading
                 ? "—"
@@ -409,11 +573,11 @@ export default function PaymentsPage() {
 
               <div>
                 <h2 className="font-bold text-lg uppercase tracking-tight">
-                  Payment History
+                  {t.paymentHistory}
                 </h2>
 
                 <p className="text-[11px] text-slate-500 mt-1">
-                  Account payment submissions
+                  {t.accountSubmissions}
                 </p>
               </div>
             </div>
@@ -435,7 +599,7 @@ export default function PaymentsPage() {
                     setSearch(e.target.value);
                     setCurrentPage(1);
                   }}
-                  placeholder="Search customer or reference..."
+                  placeholder={t.search}
                   className="w-full sm:w-64 bg-[#0b0b0b] border border-slate-800 rounded-xl py-3 pl-10 pr-4 text-xs outline-none focus:border-orange-500"
                 />
               </div>
@@ -456,12 +620,12 @@ export default function PaymentsPage() {
                   }}
                   className="w-full sm:w-40 bg-[#0b0b0b] border border-slate-800 rounded-xl py-3 pl-9 pr-3 text-xs outline-none focus:border-orange-500 appearance-none"
                 >
-                  <option value="all">All Statuses</option>
-                  <option value="pending">Pending</option>
-                  <option value="pending_approval">Pending Approval</option>
-                  <option value="approved">Approved</option>
-                  <option value="rejected">Rejected</option>
-                  <option value="confirmed">Confirmed</option>
+                  <option value="all">{t.allStatuses}</option>
+                  <option value="pending">{t.pending}</option>
+                  <option value="pending_approval">{t.pendingApproval}</option>
+                  <option value="approved">{t.approved}</option>
+                  <option value="rejected">{t.rejected}</option>
+                  <option value="confirmed">{t.confirmed}</option>
                 </select>
               </div>
             </div>
@@ -475,7 +639,7 @@ export default function PaymentsPage() {
 
               <div>
                 <p className="text-sm font-bold text-red-400">
-                  Unable to load payments
+                  {t.unableToLoad}
                 </p>
 
                 <p className="text-xs text-slate-400 mt-1">
@@ -491,12 +655,12 @@ export default function PaymentsPage() {
             <table className="w-full min-w-[900px] text-left border-collapse">
               <thead>
                 <tr className="text-[10px] uppercase font-black text-slate-500 tracking-widest border-b border-slate-800/50">
-                  <th className="px-6 py-5">Status</th>
-                  <th className="px-6 py-5">Customer</th>
-                  <th className="px-6 py-5">Recipient</th>
-                  <th className="px-6 py-5">Payment Reference</th>
-                  <th className="px-6 py-5">Date</th>
-                  <th className="px-6 py-5">Country</th>
+                  <th className="px-6 py-5">{t.status}</th>
+                  <th className="px-6 py-5">{t.customer}</th>
+                  <th className="px-6 py-5">{t.recipient}</th>
+                  <th className="px-6 py-5">{t.paymentReference}</th>
+                  <th className="px-6 py-5">{t.date}</th>
+                  <th className="px-6 py-5">{t.country}</th>
                 </tr>
               </thead>
 
@@ -534,7 +698,7 @@ export default function PaymentsPage() {
                           </span>
 
                           <span className="text-[11px] text-slate-500">
-                            {payment.payer?.email || "No email"}
+                            {payment.payer?.email || t.noEmail}
                           </span>
                         </div>
                       </td>
@@ -592,14 +756,14 @@ export default function PaymentsPage() {
 
                       <p className="text-slate-400 font-bold">
                         {error
-                          ? "Payments could not be loaded"
-                          : "No payments found"}
+                          ? t.paymentsCouldNotLoad
+                          : t.noPayments}
                       </p>
 
                       <p className="text-slate-600 text-xs mt-2">
                         {error
-                          ? "Check the error above and your Supabase permissions."
-                          : "Try changing your search or status filter."}
+                          ? t.checkError
+                          : t.changeSearch}
                       </p>
                     </td>
                   </tr>
@@ -612,19 +776,19 @@ export default function PaymentsPage() {
 
           <div className="p-5 md:p-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-5">
             <p className="text-xs text-slate-500">
-              Showing{" "}
+              {t.showing}{" "}
               <span className="text-white font-bold">
                 {loading ? "—" : startItem}
               </span>{" "}
-              to{" "}
+              {t.to}{" "}
               <span className="text-white font-bold">
                 {loading ? "—" : endItem}
               </span>{" "}
-              of{" "}
+              {t.of}{" "}
               <span className="text-white font-bold">
                 {loading ? "—" : filteredPayments.length}
               </span>{" "}
-              payments
+              {t.paymentsLabel}
             </p>
 
             <div className="flex items-center gap-2">
@@ -633,7 +797,8 @@ export default function PaymentsPage() {
                 onClick={() => goToPage(currentPage - 1)}
                 disabled={loading || currentPage === 1}
                 className="p-2.5 rounded-xl border border-slate-800 text-slate-400 hover:bg-white/5 disabled:opacity-30 transition"
-                aria-label="Previous page"
+                aria-label={t.previousPage}
+                title={t.previousPage}
               >
                 <ChevronLeft size={18} />
               </button>
@@ -659,7 +824,8 @@ export default function PaymentsPage() {
                 onClick={() => goToPage(currentPage + 1)}
                 disabled={loading || currentPage === totalPages}
                 className="p-2.5 rounded-xl border border-slate-800 text-slate-400 hover:bg-white/5 disabled:opacity-30 transition"
-                aria-label="Next page"
+                aria-label={t.nextPage}
+                title={t.nextPage}
               >
                 <ChevronRight size={18} />
               </button>
@@ -680,7 +846,12 @@ function SummaryCard({
   value,
   icon: Icon,
   color,
-}: any) {
+}: {
+  title: string;
+  value: string | number;
+  icon: React.ElementType;
+  color: string;
+}) {
   return (
     <div className="bg-[#111] border border-slate-800 rounded-2xl p-5">
       <div className="flex items-center justify-between">

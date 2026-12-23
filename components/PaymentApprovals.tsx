@@ -2,10 +2,11 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
 import { createClient } from "@supabase/supabase-js";
+
 import {
   CheckCircle,
-  XCircle,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
@@ -25,6 +26,7 @@ const PAGE_SIZE = 12;
 
 type UserRole = "admin" | "trainer";
 type PaymentTab = "pending" | "approved";
+type Language = "en" | "es" | "zh-TW";
 
 interface PaymentRow {
   id: string;
@@ -48,10 +50,149 @@ interface PaymentApprovalsProps {
   role: UserRole;
 }
 
+const translations = {
+  en: {
+    title: "Payment Approvals",
+    description: "Review and manage account payment submissions.",
+    recipient: "Recipient",
+    refresh: "Refresh",
+    pending: "Pending",
+    approved: "Approved",
+    payer: "Payer",
+    country: "Country",
+    transferReference: "Transfer Reference",
+    submitted: "Submitted",
+    receipt: "Receipt",
+    status: "Status",
+    action: "Action",
+    viewReceipt: "View receipt",
+    noReceipt: "No receipt",
+    noPayments: "No {status} payments",
+    emptyDescription: "Payment submissions will appear here.",
+    loading: "Loading payments...",
+    approve: "Approve",
+    approving: "Approving...",
+    confirmApproval: "Approve the payment submitted by {email}?",
+    success: "Payment approved successfully.",
+    missingUser: "Missing user ID or account role.",
+    loadError: "Unable to load payment submissions.",
+    approveError: "Unable to approve this payment.",
+    unknownEmail: "Unknown email",
+    unknownUser: "Unknown user",
+    showing: "Showing",
+    of: "of",
+    payments: "payments",
+    page: "Page",
+    previousPage: "Previous page",
+    nextPage: "Next page",
+    admin: "Administrator",
+    trainer: "Trainer",
+    pendingStatus: "Pending",
+    approvedStatus: "Approved",
+    unavailable: "Unavailable",
+  },
+
+  es: {
+    title: "Aprobación de pagos",
+    description: "Revisa y administra los pagos enviados a la cuenta.",
+    recipient: "Destinatario",
+    refresh: "Actualizar",
+    pending: "Pendientes",
+    approved: "Aprobados",
+    payer: "Pagador",
+    country: "País",
+    transferReference: "Referencia de transferencia",
+    submitted: "Fecha de envío",
+    receipt: "Comprobante",
+    status: "Estado",
+    action: "Acción",
+    viewReceipt: "Ver comprobante",
+    noReceipt: "Sin comprobante",
+    noPayments: "No hay pagos {status}",
+    emptyDescription: "Los pagos enviados aparecerán aquí.",
+    loading: "Cargando pagos...",
+    approve: "Aprobar",
+    approving: "Aprobando...",
+    confirmApproval: "¿Aprobar el pago enviado por {email}?",
+    success: "Pago aprobado correctamente.",
+    missingUser: "Falta el ID del usuario o el rol de la cuenta.",
+    loadError: "No se pudieron cargar los pagos.",
+    approveError: "No se pudo aprobar este pago.",
+    unknownEmail: "Correo desconocido",
+    unknownUser: "Usuario desconocido",
+    showing: "Mostrando",
+    of: "de",
+    payments: "pagos",
+    page: "Página",
+    previousPage: "Página anterior",
+    nextPage: "Página siguiente",
+    admin: "Administrador",
+    trainer: "Entrenador",
+    pendingStatus: "Pendiente",
+    approvedStatus: "Aprobado",
+    unavailable: "No disponible",
+  },
+
+  "zh-TW": {
+    title: "付款審核",
+    description: "審核及管理提交的帳戶付款資料。",
+    recipient: "收款人",
+    refresh: "重新整理",
+    pending: "待審核",
+    approved: "已核准",
+    payer: "付款人",
+    country: "國家",
+    transferReference: "轉帳編號",
+    submitted: "提交時間",
+    receipt: "付款憑證",
+    status: "狀態",
+    action: "操作",
+    viewReceipt: "查看付款憑證",
+    noReceipt: "沒有付款憑證",
+    noPayments: "目前沒有{status}付款",
+    emptyDescription: "提交的付款資料將顯示於此。",
+    loading: "正在載入付款資料...",
+    approve: "核准",
+    approving: "正在核准...",
+    confirmApproval: "確定要核准 {email} 提交的付款嗎？",
+    success: "付款已成功核准。",
+    missingUser: "缺少使用者 ID 或帳戶角色。",
+    loadError: "無法載入付款資料。",
+    approveError: "無法核准此筆付款。",
+    unknownEmail: "未知電子郵件",
+    unknownUser: "未知使用者",
+    showing: "顯示",
+    of: "/",
+    payments: "筆付款",
+    page: "頁",
+    previousPage: "上一頁",
+    nextPage: "下一頁",
+    admin: "管理員",
+    trainer: "教練",
+    pendingStatus: "待審核",
+    approvedStatus: "已核准",
+    unavailable: "無法使用",
+  },
+};
+
 export default function PaymentApprovals({
   userId,
   role,
 }: PaymentApprovalsProps) {
+  const pathname = usePathname();
+
+  // Read the active locale from the localized route. 
+
+const routeLocale = pathname.split("/").filter(Boolean)[0]?.toLowerCase();
+
+const language: Language =
+  routeLocale === "es"
+    ? "es"
+    : routeLocale === "zh" || routeLocale === "zh-tw"
+      ? "zh-TW"
+      : "en";
+  const t = translations[language];
+
   const [payments, setPayments] = useState<PaymentRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -61,15 +202,9 @@ export default function PaymentApprovals({
   const [approvedPage, setApprovedPage] = useState(1);
   const [approvingId, setApprovingId] = useState<string | null>(null);
 
-  // Diagnostic: confirm that Dashboard passes the correct props.
-  console.log("PAYMENT APPROVALS PROPS:", {
-    userId,
-    role,
-  });
-
   const fetchPayments = useCallback(async () => {
     if (!userId || !role) {
-      setError("Missing user ID or account role.");
+      setError(t.missingUser);
       setLoading(false);
       return;
     }
@@ -89,12 +224,6 @@ export default function PaymentApprovals({
         .eq("recipient_role", role)
         .order("created_at", { ascending: false });
 
-      // Diagnostic: inspect the database response.
-      console.log("PAYMENT SUBMISSIONS RESULT:", {
-        submissions,
-        paymentError,
-      });
-
       if (paymentError) {
         throw paymentError;
       }
@@ -112,7 +241,6 @@ export default function PaymentApprovals({
         ),
       ];
 
-      // Fetch payer profiles.
       const {
         data: profiles,
         error: profileError,
@@ -132,7 +260,6 @@ export default function PaymentApprovals({
         ])
       );
 
-      // Generate signed URLs for uploaded receipts.
       const enrichedPayments: PaymentRow[] = await Promise.all(
         submissions.map(async (payment: any) => {
           const profile = profileMap.get(payment.user_id);
@@ -160,10 +287,10 @@ export default function PaymentApprovals({
 
           return {
             ...payment,
-            payer_email: profile?.email || "Unknown email",
+            payer_email: profile?.email || t.unknownEmail,
             payer_name: profile
               ? `${profile.first_name || ""} ${profile.last_name || ""}`.trim()
-              : "Unknown user",
+              : t.unknownUser,
             receipt_url: receiptUrl,
           };
         })
@@ -174,14 +301,14 @@ export default function PaymentApprovals({
       console.error("PAYMENT APPROVAL FETCH ERROR:", err);
 
       setError(
-        err?.message || "Unable to load payment submissions."
+        err?.message || t.loadError
       );
 
       setPayments([]);
     } finally {
       setLoading(false);
     }
-  }, [userId, role]);
+  }, [userId, role, t]);
 
   useEffect(() => {
     fetchPayments();
@@ -196,16 +323,6 @@ export default function PaymentApprovals({
     () => payments.filter((payment) => payment.status === "approved"),
     [payments]
   );
-
-  // Diagnostic: inspect component state.
-  console.log("PAYMENT COMPONENT STATE:", {
-    loading,
-    activeTab,
-    totalPayments: payments.length,
-    pendingCount: pendingPayments.length,
-    approvedCount: approvedPayments.length,
-    error,
-  });
 
   const currentPayments =
     activeTab === "pending"
@@ -245,7 +362,10 @@ export default function PaymentApprovals({
 
   async function handleApprove(payment: PaymentRow) {
     const confirmed = window.confirm(
-      `Approve the payment submitted by ${payment.payer_email}?`
+      t.confirmApproval.replace(
+        "{email}",
+        payment.payer_email || t.unknownEmail
+      )
     );
 
     if (!confirmed) return;
@@ -266,14 +386,14 @@ export default function PaymentApprovals({
         throw approvalError;
       }
 
-      setSuccess("Payment approved successfully.");
+      setSuccess(t.success);
 
       await fetchPayments();
     } catch (err: any) {
       console.error("PAYMENT APPROVAL ERROR:", err);
 
       setError(
-        err?.message || "Unable to approve this payment."
+        err?.message || t.approveError
       );
     } finally {
       setApprovingId(null);
@@ -283,8 +403,37 @@ export default function PaymentApprovals({
   const formatDate = (date: string) => {
     if (!date) return "—";
 
-    return new Date(date).toLocaleString();
+    const locale =
+      language === "zh-TW"
+        ? "zh-TW"
+        : language === "es"
+          ? "es-ES"
+          : "en-US";
+
+    return new Date(date).toLocaleString(locale);
   };
+
+  const translatedStatus = (status: string) => {
+    if (status === "approved") return t.approvedStatus;
+    if (status === "pending") return t.pendingStatus;
+    return status;
+  };
+
+  const translatedRole =
+    role === "admin" ? t.admin : t.trainer;
+
+  const emptyMessage =
+    language === "zh-TW"
+      ? t.noPayments.replace(
+          "{status}",
+          activeTab === "pending" ? t.pending : t.approved
+        )
+      : t.noPayments.replace(
+          "{status}",
+          activeTab === "pending"
+            ? t.pending.toLowerCase()
+            : t.approved.toLowerCase()
+        );
 
   return (
     <section className="mt-10 bg-[#111] border border-white/10 rounded-3xl overflow-hidden text-white">
@@ -296,16 +445,16 @@ export default function PaymentApprovals({
             <CreditCard className="text-[#ff6b1a]" size={24} />
 
             <h2 className="text-xl md:text-2xl font-black uppercase italic">
-              Payment Approvals
+              {t.title}
             </h2>
           </div>
 
           <p className="text-gray-500 text-xs">
-            Review and manage account payment submissions.
+            {t.description}
           </p>
 
           <p className="text-gray-600 text-[10px] mt-2 break-all">
-            Recipient: {userId} · Role: {role}
+            {t.recipient}: {userId} · {translatedRole}
           </p>
         </div>
 
@@ -319,7 +468,7 @@ export default function PaymentApprovals({
             size={14}
             className={loading ? "animate-spin" : ""}
           />
-          Refresh
+          {t.refresh}
         </button>
       </div>
 
@@ -334,7 +483,7 @@ export default function PaymentApprovals({
               : "bg-white/5 text-gray-400 hover:bg-white/10"
           }`}
         >
-          Pending ({pendingPayments.length})
+          {t.pending} ({pendingPayments.length})
         </button>
 
         <button
@@ -346,7 +495,7 @@ export default function PaymentApprovals({
               : "bg-white/5 text-gray-400 hover:bg-white/10"
           }`}
         >
-          Approved ({approvedPayments.length})
+          {t.approved} ({approvedPayments.length})
         </button>
       </div>
 
@@ -374,7 +523,7 @@ export default function PaymentApprovals({
             <div className="w-9 h-9 border-2 border-[#ff6b1a] border-t-transparent rounded-full animate-spin mb-4" />
 
             <p className="text-gray-500 text-xs font-bold uppercase tracking-widest">
-              Loading payments...
+              {t.loading}
             </p>
           </div>
         ) : currentPayments.length === 0 ? (
@@ -392,11 +541,11 @@ export default function PaymentApprovals({
             )}
 
             <h3 className="text-sm font-black uppercase text-gray-400">
-              No {activeTab} payments
+              {emptyMessage}
             </h3>
 
             <p className="text-gray-600 text-xs mt-2">
-              Payment submissions will appear here.
+              {t.emptyDescription}
             </p>
           </div>
         ) : (
@@ -406,14 +555,15 @@ export default function PaymentApprovals({
               <table className="w-full min-w-[850px] text-left">
                 <thead>
                   <tr className="border-b border-white/10 text-[10px] uppercase tracking-widest text-gray-500">
-                    <th className="py-4 px-3">Payer</th>
-                    <th className="py-4 px-3">Country</th>
-                    <th className="py-4 px-3">Transfer Reference</th>
-                    <th className="py-4 px-3">Submitted</th>
-                    <th className="py-4 px-3">Receipt</th>
-                    <th className="py-4 px-3">Status</th>
+                    <th className="py-4 px-3">{t.payer}</th>
+                    <th className="py-4 px-3">{t.country}</th>
+                    <th className="py-4 px-3">{t.transferReference}</th>
+                    <th className="py-4 px-3">{t.submitted}</th>
+                    <th className="py-4 px-3">{t.receipt}</th>
+                    <th className="py-4 px-3">{t.status}</th>
+
                     {activeTab === "pending" && (
-                      <th className="py-4 px-3">Action</th>
+                      <th className="py-4 px-3">{t.action}</th>
                     )}
                   </tr>
                 </thead>
@@ -457,12 +607,12 @@ export default function PaymentApprovals({
                             className="inline-flex items-center gap-2 text-[#ff6b1a] hover:text-white text-xs font-bold"
                           >
                             <FileText size={15} />
-                            View receipt
+                            {t.viewReceipt}
                             <ExternalLink size={12} />
                           </a>
                         ) : (
                           <span className="text-gray-600 text-xs">
-                            No receipt
+                            {t.noReceipt}
                           </span>
                         )}
                       </td>
@@ -481,7 +631,7 @@ export default function PaymentApprovals({
                             <Clock size={12} />
                           )}
 
-                          {payment.status}
+                          {translatedStatus(payment.status)}
                         </span>
                       </td>
 
@@ -503,8 +653,8 @@ export default function PaymentApprovals({
                             )}
 
                             {approvingId === payment.id
-                              ? "Approving"
-                              : "Approve"}
+                              ? t.approving
+                              : t.approve}
                           </button>
                         </td>
                       )}
@@ -516,15 +666,16 @@ export default function PaymentApprovals({
 
             {/* RECORD COUNT */}
             <div className="mt-6 text-xs text-gray-500">
-              Showing{" "}
+              {t.showing}{" "}
               {(currentPage - 1) * PAGE_SIZE + 1}
               {"–"}
               {Math.min(
                 currentPage * PAGE_SIZE,
                 currentPayments.length
               )}
-              {" of "}
-              {currentPayments.length} payments
+              {" "}
+              {t.of}{" "}
+              {currentPayments.length} {t.payments}
             </div>
           </>
         )}
@@ -532,7 +683,7 @@ export default function PaymentApprovals({
         {/* PAGINATION */}
         <div className="mt-6 pt-6 border-t border-white/10 flex flex-wrap justify-between items-center gap-4">
           <p className="text-xs text-gray-500 font-bold uppercase">
-            Page {currentPage} of {totalPages}
+            {t.page} {currentPage} / {totalPages}
           </p>
 
           <div className="flex items-center gap-2">
@@ -541,7 +692,8 @@ export default function PaymentApprovals({
               onClick={() => changePage(currentPage - 1)}
               disabled={currentPage <= 1}
               className="p-3 rounded-xl bg-white/5 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed"
-              aria-label="Previous page"
+              aria-label={t.previousPage}
+              title={t.previousPage}
             >
               <ChevronLeft size={18} />
             </button>
@@ -555,7 +707,8 @@ export default function PaymentApprovals({
               onClick={() => changePage(currentPage + 1)}
               disabled={currentPage >= totalPages}
               className="p-3 rounded-xl bg-white/5 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed"
-              aria-label="Next page"
+              aria-label={t.nextPage}
+              title={t.nextPage}
             >
               <ChevronRight size={18} />
             </button>

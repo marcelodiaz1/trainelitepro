@@ -113,20 +113,6 @@ export default function PlanForm({ initialData, onSave, onCancel, loading, dict 
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="space-y-2">
-            <div className="flex justify-between items-center">
-              <label className="text-[10px] font-black uppercase text-slate-500 ml-1">{t.paypalId}</label>
-              <button type="button" onClick={() => setShowVideo(true)} className="text-[9px] text-[#ff6b1a] hover:underline flex items-center gap-1 font-bold italic"><HelpCircle size={10} /> {t.guide}</button>
-            </div>
-            <input className="w-full bg-[#0b0b0b] border border-slate-800 rounded-xl px-4 py-3 text-sm focus:border-blue-500 outline-none transition" placeholder={t.paypalPlaceholder} value={formData.paypal_button_id} onChange={(e) => setFormData({ ...formData, paypal_button_id: e.target.value })} />
-          </div>
-          <div className="space-y-2">
-            <label className="text-[10px] font-black uppercase text-slate-500 ml-1">{t.ctaUrl}</label>
-            <input className="w-full bg-[#0b0b0b] border border-slate-800 rounded-xl px-4 py-3 text-sm focus:border-blue-500 outline-none transition" placeholder="/register" value={formData.cta} onChange={(e) => setFormData({ ...formData, cta: e.target.value })} />
-          </div>
-        </div>
-
         {userRole === 'admin' && (
           <div className="space-y-2 p-4 bg-orange-500/5 border border-orange-500/10 rounded-xl">
             <label className="text-[10px] font-black uppercase text-orange-500 ml-1">{t.traineeLimit}</label>
