@@ -1,4 +1,55 @@
 {
+  
+  "featuredTrainers": {
+    "eyebrow": "CONOCE A LOS EXPERTOS",
+    "title": "Entrena con las personas adecuadas",
+    "description": "Descubre entrenadores experimentados que pueden ayudarte a alcanzar tus objetivos.",
+    "loading": "Cargando entrenadores...",
+    "empty": "No hay entrenadores disponibles en este momento.",
+    "trainerFallback": "Entrenador",
+    "viewProfile": "Ver perfil",
+    "allTrainers": "Explorar todos los entrenadores"
+  },
+  "howItWorks": {
+    "eyebrow": "EMPIEZA HOY",
+    "title": "Tu camino hacia una vida más saludable comienza aquí",
+    "description": "Empezar es sencillo. Crea tu cuenta y toma el control de tu progreso.",
+    "stepLabel": "PASO",
+    "steps": [
+      {
+        "title": "Crea tu cuenta",
+        "description": "Regístrate y elige el tipo de cuenta y el plan que mejor se adapten a tus objetivos."
+      },
+      {
+        "title": "Diseña tu plan",
+        "description": "Conecta con un entrenador o gestiona tus propios entrenamientos, comidas y evaluaciones."
+      },
+      {
+        "title": "Sigue tu progreso",
+        "description": "Consulta tus rutinas, mide tus mejoras y continúa avanzando hacia tus objetivos."
+      }
+    ]
+  },
+  "memberBenefits": {
+    "eyebrow": "POR QUÉ TRAINELITEPRO",
+    "title": "Todo lo que necesitas para alcanzar tus objetivos",
+    "description": "Reúne tus objetivos de fitness, entrenamientos, nutrición y progreso en una sola plataforma.",
+    "cta": "Crea tu cuenta gratis",
+    "items": [
+      {
+        "title": "Tu entrenamiento, organizado",
+        "description": "Mantén tus entrenamientos, planes de alimentación y evaluaciones organizados en un solo lugar."
+      },
+      {
+        "title": "Entrena con un profesional",
+        "description": "Encuentra un entrenador y desarrolla un programa de entrenamiento adaptado a tus necesidades."
+      },
+      {
+        "title": "Mide tus resultados",
+        "description": "Mantén la motivación siguiendo tu progreso y teniendo tus objetivos siempre presentes."
+      }
+    ]
+  },
   "stats": {
     "workouts": "Entrenamientos Creados",
     "trainers": "Entrenadores Activos",
@@ -30,6 +81,11 @@
     "button": "Crear Cuenta de Entrenador"
   },
   "footer": {
+    "statusLabel": "Estado",
+    "platformStatus": "Plataforma Activa y Segura",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "cookies": "Cookies",
   "description": "La plataforma definitiva para que los entrenadores personales gestionen clientes, entrenamientos y nutrición con facilidad.",
   "quickLinks": "Enlaces Rápidos",
   "account": "Cuenta",
@@ -79,7 +135,22 @@
       "account": "Cuenta"
     }
   },
-  "benefitsPage": {
+  "benefitsPage": {    
+    "ctaDescription": "Da el primer paso hacia una experiencia de entrenamiento más organizada y efectiva.",
+    "whyJoin": {
+      "title": "Mucho más que una plataforma de fitness",
+      "description": "TrainElitePro conecta a entrenadores y alumnos con las herramientas necesarias para planificar, gestionar y medir su progreso físico.",
+      "link": "Comienza tu camino hoy",
+      "panelTitle": "Tus herramientas de fitness",
+      "panelSubtitle": "Todo en un solo lugar",
+      "points": [
+        "Gestiona entrenamientos y rutinas",
+        "Organiza tu nutrición y planes de alimentación",
+        "Conecta con entrenadores profesionales",
+        "Registra evaluaciones y mejoras",
+        "Elige un plan que se adapte a tus objetivos"
+      ]
+    },
     "hero": {
       "title": "Por qué <span>TrainElitePro</span> es la plataforma definitiva",
       "subtitle": "Todo lo que necesitas para hacer crecer tu negocio y ayudar a tus clientes a alcanzar sus metas en una sola plataforma.",
@@ -163,6 +234,39 @@
     ]
   },
   "pricingPage": {
+      
+    "planNames": {
+      "Pro": "Profesional",
+      "Elite": "Élite",
+      "Premium": "Premium",
+      "Starter": "Inicial",
+      "Growth": "Crecimiento",
+      "Free": "Gratis"
+    },
+    "planFeatures": {
+      "manage": "Gestiona hasta {limit} {item}",
+      "unlimited": "{item} ilimitados",
+      "items": {
+        "trainees": "alumnos",
+        "evaluations": "evaluaciones",
+        "mealPlans": "planes de alimentación",
+        "workoutRoutines": "rutinas de entrenamiento",
+        "subscriptionPlans": "planes de suscripción",
+        "meals": "comidas"
+      },
+      "managedItems": {
+        "trainees": "alumnos",
+        "evaluations": "evaluaciones",
+        "mealPlans": "planes de alimentación",
+        "workoutRoutines": "rutinas de entrenamiento",
+        "subscriptionPlans": "planes de suscripción",
+        "meals": "comidas"
+      }
+    },
+    "noPlans": "Actualmente no hay planes de precios disponibles.",
+    "errors": {
+      "loadPlans": "No se pudieron cargar los planes. Inténtalo de nuevo más tarde."
+    },
     "hero": {
       "title": "Elige el <span class='text-[#ff6b1a]'>Plan Perfecto</span>",
       "subtitle": "Planes de suscripción flexibles diseñados para entrenadores de todos los niveles. Comienza gratis o escala según crezca tu clientela."
@@ -315,7 +419,9 @@
     "filters": {
       "allRatings": "Todas las calificaciones",
       "stars": "Estrellas",
-      "allLocations": "Todas las ubicaciones"
+      "allLocations": "Todas las ubicaciones",
+      "allCountries": "Todos los países",
+      "allRegions": "Todas las regiones"
     },
     "status": {
       "loading": "Cargando entrenadores...",
@@ -673,7 +779,8 @@
     "footer": {
       "assigning": "Asignando a:",
       "account": "Tu Cuenta",
-      "submit": "Crear Perfil"
+      "submit": "Crear Perfil",
+      "location": "Red Global de Entrenamiento"
     }
   },
   
@@ -1132,101 +1239,673 @@
     "passSuccess": "¡Contraseña actualizada con éxito!"
   }
 },
+
 "privacyPage": {
   "title": "Política de Privacidad",
-  "lastUpdated": "Última Actualización",
+  "subtitle": "Tu privacidad es importante. Conoce cómo TrainElitePro recopila, utiliza, almacena y protege tu información cuando utilizas nuestra plataforma.",
+  "lastUpdated": "Última actualización",
+  "lastUpdatedDate": "26 de diciembre de 2026",
+  "tableOfContents": "Contenido de esta política",
+  "sectionLabel": "SECCIÓN",
+  "importantLabel": "Importante:",
+  "intro": {
+    "title": "Tu información y tus derechos",
+    "content": "Esta política se aplica a la información que procesamos a través del sitio web, las cuentas y los servicios de TrainElitePro. Algunos datos son necesarios para proporcionar la plataforma, mientras que otros se facilitan voluntariamente al utilizar determinadas funciones."
+  },
   "sections": [
     {
-      "heading": "Recopilación de Datos",
-      "content": "Recopilamos la información que nos proporciona directamente, como cuando crea una cuenta, actualiza su perfil de fitness o se comunica con nuestros entrenadores."
+      "heading": "1. Introducción",
+      "paragraphs": [
+        "TrainElitePro (\"nosotros\", \"nuestro\" o \"la plataforma\") respeta tu privacidad y se compromete a gestionar la información personal de manera responsable. Esta Política de Privacidad explica cómo recopilamos, utilizamos, almacenamos, compartimos y protegemos la información cuando visitas nuestro sitio web, creas una cuenta o utilizas la plataforma TrainElitePro.",
+        "TrainElitePro ofrece herramientas digitales para profesionales del fitness y sus clientes, incluyendo perfiles de entrenadores, gestión de alumnos, rutinas de entrenamiento, planes de alimentación, evaluaciones de progreso y funciones relacionadas con cuentas y pagos.",
+        "Al acceder o utilizar TrainElitePro, reconoces que has leído esta Política de Privacidad. Cuando la legislación aplicable requiera consentimiento para determinadas actividades de tratamiento de datos, solicitaremos dicho consentimiento por separado."
+      ]
     },
     {
-      "heading": "Datos de Fitness",
-      "content": "Sus métricas de entrenamiento y progreso se utilizan estrictamente para personalizar su experiencia de entrenamiento de élite. No vendemos sus datos de salud."
+      "heading": "2. Información que recopilamos",
+      "paragraphs": [
+        "La información que recopilamos depende de cómo utilizas la plataforma y de las funciones a las que decides acceder."
+      ],
+      "subsections": [
+        {
+          "heading": "2.1 Información de cuenta e identificación",
+          "text": "Cuando te registras, podemos recopilar tu nombre, apellidos, dirección de correo electrónico, credenciales o información de autenticación, tipo de cuenta (entrenador o alumno), estado de la cuenta y otros datos que decidas proporcionar."
+        },
+        {
+          "heading": "2.2 Información de perfil y profesional",
+          "text": "En las cuentas de entrenadores, esta información puede incluir especialidad profesional, biografía, fotografía de perfil, experiencia, certificaciones, servicios y otros datos que decidas mostrar. Los perfiles de alumnos pueden incluir información necesaria para ofrecer una experiencia de entrenamiento personalizada."
+        },
+        {
+          "heading": "2.3 Información sobre fitness y bienestar",
+          "text": "Dependiendo de las funciones utilizadas, la plataforma puede procesar rutinas de entrenamiento, horarios, rendimiento físico, evaluaciones de progreso, medidas corporales, objetivos, planes de alimentación, información nutricional y otros datos relacionados con el fitness. Parte de esta información puede considerarse sensible o relacionada con la salud según la legislación aplicable."
+        },
+        {
+          "heading": "2.4 Información de pagos y transacciones",
+          "text": "Podemos procesar selecciones de membresías, detalles de suscripciones, referencias de transacciones, estados de pago, información relacionada con facturación y documentos de confirmación de pagos. Cuando se admiten transferencias bancarias, puedes enviar una referencia de transacción y un comprobante de pago opcional. Los pagos gestionados por proveedores externos están sujetos a sus propias políticas de privacidad y condiciones."
+        },
+        {
+          "heading": "2.5 Comunicaciones y soporte",
+          "text": "Podemos recopilar mensajes, solicitudes de asistencia, comentarios y otras comunicaciones que nos envíes directamente o mediante las funciones disponibles en la plataforma."
+        },
+        {
+          "heading": "2.6 Información técnica y de uso",
+          "text": "Cuando utilizas nuestro sitio web, nosotros o nuestros proveedores de servicios podemos recopilar información técnica como dirección IP, tipo de navegador, información del dispositivo, sistema operativo, horarios de acceso, páginas visitadas y registros de diagnóstico o seguridad. También podemos utilizar cookies o tecnologías similares, dependiendo de tus preferencias."
+        },
+        {
+          "heading": "2.7 Información que decides proporcionar",
+          "text": "Eres responsable de asegurarte de que la información que envías sea correcta y de que tengas derecho a proporcionarla. Te recomendamos evitar compartir información personal sensible que no sea necesaria para utilizar nuestros servicios."
+        }
+      ]
     },
     {
-      "heading": "Seguridad",
-      "content": "TrainElitePro utiliza cifrado estándar de la industria para proteger su información personal y detalles de pago. Su seguridad es nuestra prioridad."
+      "heading": "3. Cómo utilizamos tu información",
+      "paragraphs": [
+        "Utilizamos la información personal únicamente para fines comerciales, operativos y de prestación de servicios legítimos, de acuerdo con las leyes de privacidad y protección de datos aplicables."
+      ],
+      "bullets": [
+        "Crear, autenticar y administrar cuentas de usuario.",
+        "Proporcionar paneles de control y funcionalidades para entrenadores y alumnos.",
+        "Permitir que los entrenadores gestionen alumnos, rutinas de entrenamiento, planes de alimentación y evaluaciones.",
+        "Mostrar perfiles de entrenadores y otra información que los usuarios decidan hacer pública.",
+        "Gestionar membresías, suscripciones, confirmaciones de pago y administración de cuentas.",
+        "Ofrecer atención al cliente y responder consultas, solicitudes o reclamaciones.",
+        "Enviar notificaciones esenciales relacionadas con cuentas, seguridad, servicios y transacciones.",
+        "Mantener, solucionar problemas, supervisar y mejorar la plataforma.",
+        "Detectar, investigar y prevenir fraudes, accesos no autorizados, abusos e incumplimientos de nuestras condiciones.",
+        "Cumplir obligaciones legales y proteger nuestros derechos y los derechos de nuestros usuarios."
+      ]
+    },
+    {
+      "heading": "4. Información de entrenadores y alumnos",
+      "paragraphs": [
+        "TrainElitePro está diseñada para conectar a profesionales del fitness con sus clientes. Por este motivo, determinada información puede compartirse entre entrenadores y alumnos como parte del servicio."
+      ],
+      "subsections": [
+        {
+          "heading": "4.1 Información accesible para los entrenadores",
+          "text": "Cuando un alumno se conecta con un entrenador o es asignado a él, dicho entrenador puede acceder a la información necesaria para gestionar la relación de entrenamiento. Esto puede incluir datos del perfil del alumno, rutinas, planes de alimentación, información de progreso, evaluaciones y otros datos proporcionados para fines de entrenamiento."
+        },
+        {
+          "heading": "4.2 Información accesible para los alumnos",
+          "text": "Los alumnos pueden acceder a la información proporcionada por sus entrenadores, incluyendo datos del perfil profesional, rutinas asignadas, planes de alimentación, evaluaciones e información relacionada con su entrenamiento."
+        },
+        {
+          "heading": "4.3 Responsabilidades de los usuarios",
+          "text": "Los entrenadores son responsables de utilizar la información de sus alumnos únicamente para fines legítimos relacionados con el entrenamiento y los servicios prestados, así como de cumplir las obligaciones de privacidad aplicables. Los usuarios no deben compartir información de otras personas sin la autorización correspondiente."
+        },
+        {
+          "heading": "4.4 Información de perfiles públicos",
+          "text": "Determinada información de los entrenadores puede mostrarse públicamente cuando estos deciden publicar su perfil. Recomendamos no incluir datos de contacto privados ni información personal sensible en los campos destinados a perfiles públicos."
+        }
+      ]
+    },
+    {
+      "heading": "5. Pagos y proveedores externos de pago",
+      "paragraphs": [
+        "TrainElitePro puede admitir diferentes métodos de pago, incluyendo transferencias bancarias y servicios de pago externos, dependiendo del plan de membresía y de las funciones disponibles en cada momento."
+      ],
+      "bullets": [
+        "Los proveedores de pago pueden recopilar y procesar información financiera de manera independiente, de acuerdo con sus propias políticas de privacidad.",
+        "En las transferencias bancarias, podemos recibir y conservar referencias de transacciones y comprobantes enviados por los usuarios para verificar los pagos.",
+        "No tenemos la intención de recopilar ni almacenar los datos completos de tarjetas de pago mediante los formularios habituales del sitio web.",
+        "El estado del pago y la información relevante de la transacción pueden asociarse a tu cuenta para administrar tu membresía.",
+        "No controlamos las prácticas de privacidad ni de seguridad de los proveedores externos de pago."
+      ],
+      "note": "Antes de utilizar un servicio de pago externo, recomendamos revisar su política de privacidad y sus condiciones de servicio."
+    },
+    {
+      "heading": "6. Compartición y divulgación de información",
+      "paragraphs": [
+        "No vendemos información personal a terceros. Podemos compartir o divulgar información en las siguientes circunstancias, cuando sea necesario y esté permitido por la legislación aplicable:"
+      ],
+      "bullets": [
+        "Entre entrenadores y alumnos, cuando sea necesario para proporcionar los servicios de entrenamiento solicitados.",
+        "Con proveedores tecnológicos y de infraestructura que facilitan alojamiento web, bases de datos, autenticación, almacenamiento de archivos, comunicaciones, seguridad y funcionamiento de la plataforma.",
+        "Con procesadores de pago y proveedores de servicios financieros cuando sea necesario para procesar o verificar transacciones.",
+        "Con asesores profesionales, auditores o aseguradoras cuando resulte razonablemente necesario para las operaciones comerciales.",
+        "Con autoridades gubernamentales, organismos reguladores, fuerzas del orden o tribunales cuando exista una obligación legal o sea necesario proteger derechos legales.",
+        "En relación con una posible o efectiva transferencia empresarial, fusión, reestructuración o adquisición, siempre que se apliquen las garantías correspondientes."
+      ],
+      "note": "Esperamos que nuestros proveedores de servicios procesen la información únicamente en la medida necesaria para prestar sus servicios o según lo permita la legislación aplicable."
+    },
+    {
+      "heading": "7. Almacenamiento y seguridad de los datos",
+      "paragraphs": [
+        "Utilizamos medidas técnicas y organizativas razonables destinadas a proteger la información personal contra accesos no autorizados, pérdidas, usos indebidos, alteraciones y divulgaciones.",
+        "Dependiendo de los sistemas y servicios utilizados, estas medidas pueden incluir controles de acceso, procedimientos de autenticación, acceso administrativo restringido, conexiones seguras y protecciones de seguridad de la infraestructura.",
+        "Ningún sitio web, aplicación, base de datos o transmisión por Internet puede garantizar una seguridad absoluta. No podemos prometer una protección completamente infalible, pero adoptamos medidas razonables para proteger la información que nos confías.",
+        "Los usuarios son responsables de mantener la confidencialidad de sus contraseñas y de notificarnos si sospechan que alguien ha accedido a sus cuentas sin autorización."
+      ]
+    },
+    {
+      "heading": "8. Conservación y eliminación de datos",
+      "paragraphs": [
+        "Conservamos la información personal únicamente durante el tiempo razonablemente necesario para los fines descritos en esta política, incluyendo la prestación del servicio, el mantenimiento de registros de cuentas, la resolución de disputas, el cumplimiento de acuerdos y las obligaciones legales, contables o de seguridad.",
+        "Cuando la información deja de ser necesaria, adoptaremos medidas razonables para eliminarla, anonimizarla o destruirla de forma segura, teniendo en cuenta las obligaciones legales y las necesidades comerciales legítimas.",
+        "Determinada información puede permanecer durante un período limitado en copias de seguridad, registros de transacciones o registros de seguridad después del cierre de una cuenta."
+      ]
+    },
+    {
+      "heading": "9. Tus derechos y opciones de privacidad",
+      "paragraphs": [
+        "Dependiendo de tu ubicación y de la legislación aplicable, puedes tener determinados derechos relacionados con tu información personal. Estos derechos pueden incluir:"
+      ],
+      "bullets": [
+        "Solicitar acceso a la información personal que conservamos sobre ti.",
+        "Solicitar la corrección de información incorrecta o incompleta.",
+        "Solicitar la eliminación de información personal, sujeto a las excepciones legales aplicables.",
+        "Solicitar la limitación de determinadas actividades de tratamiento.",
+        "Oponerte a determinados tipos de tratamiento cuando corresponda.",
+        "Solicitar una copia de tu información en un formato portátil cuando la legislación lo exija.",
+        "Retirar tu consentimiento cuando el tratamiento se base en dicho consentimiento.",
+        "Presentar una reclamación ante la autoridad de protección de datos correspondiente."
+      ],
+      "note": "Para ejercer tus derechos de privacidad, ponte en contacto con nosotros mediante los datos indicados al final de esta política. Es posible que necesitemos verificar tu identidad antes de responder. Algunas solicitudes pueden estar sujetas a limitaciones cuando exista una razón legal para conservar o procesar la información."
+    },
+    {
+      "heading": "10. Cookies y tecnologías similares",
+      "paragraphs": [
+        "TrainElitePro puede utilizar cookies y tecnologías similares para permitir funciones esenciales del sitio web, mantener sesiones de usuario, recordar preferencias, mejorar el rendimiento y comprender cómo se utiliza la plataforma.",
+        "Algunas cookies pueden ser proporcionadas por servicios externos integrados en la plataforma. Su utilización se rige por las políticas de los proveedores correspondientes.",
+        "Puedes administrar las cookies mediante la configuración de tu navegador. Desactivar determinadas cookies puede afectar al inicio de sesión, las preferencias u otras funcionalidades de la plataforma.",
+        "Cuando la legislación aplicable lo exija, solicitaremos tu consentimiento antes de utilizar cookies no esenciales o tecnologías similares de seguimiento."
+      ]
+    },
+    {
+      "heading": "11. Transferencias internacionales de datos",
+      "paragraphs": [
+        "TrainElitePro puede utilizar infraestructuras y proveedores de servicios ubicados en diferentes países. Como resultado, la información personal puede transferirse, almacenarse o procesarse en países distintos de aquel en el que resides.",
+        "Cuando las transferencias internacionales estén sujetas a requisitos legales, adoptaremos las medidas exigidas por la legislación aplicable para proporcionar una protección adecuada a la información transferida."
+      ]
+    },
+    {
+      "heading": "12. Privacidad de menores de edad",
+      "paragraphs": [
+        "TrainElitePro no está destinada a menores que no hayan alcanzado la edad mínima permitida para utilizar la plataforma según la legislación aplicable.",
+        "No recopilamos deliberadamente información personal de menores cuando dicha recopilación esté prohibida. Si consideras que un menor ha proporcionado información personal sin la autorización correspondiente, ponte en contacto con nosotros para que podamos investigar la situación y tomar las medidas apropiadas."
+      ]
+    },
+    {
+      "heading": "13. Sitios web y servicios de terceros",
+      "paragraphs": [
+        "La plataforma puede contener enlaces a sitios web, aplicaciones o servicios de terceros. Estos servicios funcionan de manera independiente y pueden tener sus propias políticas de privacidad, condiciones y prácticas de seguridad.",
+        "No somos responsables de las prácticas de privacidad ni del contenido de los servicios de terceros. Recomendamos revisar sus políticas correspondientes antes de proporcionarles información personal."
+      ]
+    },
+    {
+      "heading": "14. Cambios en esta Política de Privacidad",
+      "paragraphs": [
+        "Podemos actualizar esta Política de Privacidad periódicamente para reflejar cambios en nuestros servicios, tecnología, prácticas comerciales u obligaciones legales.",
+        "Cuando se realicen modificaciones, actualizaremos la fecha indicada en esta página. Cuando la legislación lo requiera, proporcionaremos información adicional o solicitaremos consentimiento antes de aplicar cambios importantes.",
+        "Recomendamos revisar esta página periódicamente para mantenerse informado sobre cómo gestionamos tu información."
+      ]
+    },
+    {
+      "heading": "15. Contacto y solicitudes de privacidad",
+      "paragraphs": [
+        "Si tienes preguntas sobre esta Política de Privacidad, deseas realizar una solicitud relacionada con tus datos personales o tienes alguna preocupación sobre cómo gestionamos tu información, puedes ponerte en contacto con nosotros."
+      ]
     }
   ],
   "contact": {
-    "title": "¿Preguntas?",
-    "description": "Si tiene alguna pregunta sobre sus datos, contacte a nuestro equipo legal."
-  }
-},
-"termsPage": {
-  "title": "Términos de Servicio",
-  "effectiveDate": "Efectivo a partir de abril de 2026",
-  "sections": [
-    {
-      "heading": "Aceptación de Términos",
-      "content": "Al acceder a TrainElitePro, acepta estar sujeto a estos términos. Si no está de acuerdo con todos los términos, se le prohíbe utilizar esta plataforma."
-    },
-    {
-      "heading": "Membresía y Facturación",
-      "content": "Las suscripciones se facturan mensual o anualmente. Puede cancelar en cualquier momento, pero no se emitirán reembolsos por meses parciales."
-    },
-    {
-      "heading": "Conducta del Usuario",
-      "content": "Los usuarios deben proporcionar datos físicos precisos. La falsificación de identidad o condición física puede resultar en la cancelación de la cuenta."
-    }
-  ],
-  "disclaimer": {
-    "title": "Aviso Médico",
-    "content": "TrainElitePro no es una organización médica. Consulte a un médico antes de comenzar cualquier programa de entrenamiento. Participa bajo su propio riesgo."
-  }
-},
-"cookiesPage": {
-  "title": "Cookies Policy",
-  "intro": "We use cookies to optimize your performance tracking and provide a seamless elite training experience.",
-  "types": [
-    {
-      "title": "Essential",
-      "description": "Necessary for secure login and account functionality. These cannot be disabled."
-    },
-    {
-      "title": "Analytics",
-      "description": "Helps us understand how you use the platform to improve our training algorithms."
-    },
-    {
-      "title": "Marketing",
-      "description": "Used to deliver relevant fitness content and offers based on your interests."
-    }
-  ],
-  "howToManage": {
-    "title": "Managing Cookies",
-    "content": "You can control or reset cookies through your browser settings. Note that disabling essential cookies may impact your dashboard performance."
-  }
+    "title": "¿Tienes preguntas sobre tu privacidad?",
+    "description": "Si necesitas información sobre privacidad, deseas solicitar acceso a tus datos, corregir información o pedir su eliminación, ponte en contacto con nuestro equipo."
+  },
+  "disclaimer": "Esta Política de Privacidad describe las prácticas generales de gestión de información de TrainElitePro. No crea derechos ni obligaciones adicionales a los establecidos por la legislación aplicable. Cuando la legislación local proporcione mayores protecciones de privacidad, prevalecerán dichos requisitos legales."
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+, 
+  "termsPage": {
+    "title": "Términos de Servicio",
+    "subtitle": "Normas y condiciones que rigen el uso de TrainElitePro",
+    "effectiveDateLabel": "FECHA DE ENTRADA EN VIGOR",
+    "effectiveDate": "26 de diciembre de 2026",
+    "tableOfContents": "Resumen de los Términos",
+    "sectionLabel": "SECCIÓN",
+    "importantLabel": "Aviso Importante",
+    "intro": {
+      "title": "Acuerdo de Uso de la Plataforma",
+      "content": "Estos Términos de Servicio establecen las condiciones bajo las cuales puedes acceder y utilizar TrainElitePro. Al crear una cuenta, acceder a la plataforma o utilizar cualquiera de sus funciones, confirmas que has leído, comprendido y aceptado estos términos. Si no estás de acuerdo con ellos, no debes utilizar nuestros servicios."
+    },
+    "sections": [
+      {
+        "heading": "1. Aceptación y Alcance de Estos Términos",
+        "paragraphs": [
+          "Estos Términos de Servicio constituyen un acuerdo entre tú y el operador de TrainElitePro (en adelante, «TrainElitePro», «nosotros», «nuestro» o «la plataforma»). Se aplican a todos los visitantes, usuarios registrados, entrenadores y clientes que accedan o utilicen nuestros servicios.",
+          "Estos términos regulan el acceso y uso de nuestro sitio web, aplicaciones, herramientas, funciones de gestión de entrenamiento y cualquier servicio relacionado que pongamos a disposición a través de TrainElitePro.",
+          "Al registrarte, iniciar sesión, contratar un plan o utilizar cualquier función de la plataforma, aceptas cumplir estos términos y cualquier política adicional que se incorpore expresamente a ellos, incluida nuestra Política de Privacidad.",
+          "Podemos actualizar estos términos periódicamente para reflejar cambios en nuestros servicios, operaciones, requisitos legales o prácticas comerciales. Cuando los cambios sean relevantes, tomaremos medidas razonables para informar a los usuarios. La versión actualizada se publicará en esta página con su correspondiente fecha de entrada en vigor."
+        ],
+        "note": "Si continúas utilizando TrainElitePro después de que los cambios entren en vigor, se entenderá que aceptas los términos actualizados, en la medida permitida por la legislación aplicable."
+      },
+      {
+        "heading": "2. Descripción de la Plataforma y Cuentas de Usuario",
+        "paragraphs": [
+          "TrainElitePro es una plataforma digital diseñada para facilitar la gestión de servicios de entrenamiento físico y la interacción entre entrenadores y clientes. Dependiendo de las funciones disponibles y del plan contratado, la plataforma puede incluir herramientas para administrar rutinas de ejercicio, planes de alimentación, evaluaciones, información de clientes, suscripciones y otras actividades relacionadas con el entrenamiento.",
+          "Las funciones disponibles pueden variar según el tipo de cuenta, el plan contratado, la configuración de la plataforma y las actualizaciones del servicio. Nos reservamos el derecho de introducir, modificar, limitar o retirar funciones, siempre de acuerdo con la legislación aplicable."
+        ],
+        "subsections": [
+          {
+            "heading": "2.1 Requisitos para Crear una Cuenta",
+            "text": "Debes tener capacidad legal para aceptar estos términos y proporcionar información veraz durante el proceso de registro. Si eres menor de edad, solo podrás utilizar la plataforma cuando la legislación aplicable lo permita y cuentes con la autorización o supervisión de tu padre, madre o tutor legal, cuando sea necesaria."
+          },
+          {
+            "heading": "2.2 Exactitud de la Información de la Cuenta",
+            "text": "Eres responsable de proporcionar información completa, precisa y actualizada al crear y mantener tu cuenta. Debes actualizar tus datos cuando cambien para que la información asociada a tu cuenta siga siendo correcta. No debes suplantar a otra persona ni utilizar información engañosa o falsa."
+          },
+          {
+            "heading": "2.3 Seguridad de la Cuenta",
+            "text": "Eres responsable de mantener la confidencialidad de tus credenciales de acceso y de todas las actividades realizadas desde tu cuenta. No debes compartir tus credenciales con personas no autorizadas. Si sospechas que alguien ha accedido a tu cuenta sin autorización, debes notificarnos lo antes posible. No seremos responsables de las pérdidas derivadas de no proteger adecuadamente tus credenciales, salvo cuando la legislación aplicable establezca lo contrario."
+          }
+        ],
+        "note": "Cada cuenta debe utilizarse de acuerdo con su finalidad y el tipo de usuario correspondiente. No está permitido vender, alquilar, transferir ni facilitar el acceso a una cuenta sin nuestra autorización."
+      },
+      {
+        "heading": "3. Funciones y Responsabilidades de los Usuarios",
+        "paragraphs": [
+          "TrainElitePro puede permitir que diferentes tipos de usuarios interactúen dentro de la plataforma. Los entrenadores y clientes tienen responsabilidades distintas, y cada usuario debe actuar de forma legal, respetuosa y coherente con la finalidad del servicio.",
+          "La plataforma proporciona herramientas tecnológicas para facilitar la organización y gestión de actividades de entrenamiento. Salvo que se indique expresamente lo contrario, TrainElitePro no actúa como empleador, representante, agente ni socio comercial de los entrenadores que utilizan el servicio."
+        ],
+        "subsections": [
+          {
+            "heading": "3.1 Responsabilidades de los Entrenadores",
+            "text": "Los entrenadores son responsables de los servicios profesionales que ofrecen, de la exactitud de sus credenciales y experiencia declaradas, y de la calidad y seguridad de las rutinas, recomendaciones y planes que proporcionan a sus clientes. Deben contar con las cualificaciones, certificaciones, licencias o autorizaciones que sean necesarias para ejercer su actividad en el lugar donde prestan sus servicios."
+          },
+          {
+            "heading": "3.2 Conducta Profesional",
+            "text": "Los entrenadores deben comunicarse de manera honesta y respetuosa, proporcionar información clara sobre sus servicios y tarifas, y evitar afirmaciones engañosas sobre sus cualificaciones, resultados o experiencia. También deben respetar la privacidad y confidencialidad de la información de sus clientes."
+          },
+          {
+            "heading": "3.3 Responsabilidades de los Clientes",
+            "text": "Los clientes son responsables de proporcionar información relevante y precisa sobre sus objetivos, experiencia, limitaciones y cualquier otra circunstancia que pueda afectar a su participación en actividades físicas. Deben revisar las recomendaciones recibidas, comunicar cualquier duda o molestia y decidir si una actividad es adecuada para ellos, teniendo en cuenta su condición personal y las indicaciones de profesionales cualificados."
+          },
+          {
+            "heading": "3.4 Relaciones entre Usuarios",
+            "text": "Cualquier acuerdo sobre entrenamiento, pagos, horarios, sesiones, resultados o servicios adicionales celebrado directamente entre un entrenador y un cliente es responsabilidad de las partes involucradas. TrainElitePro puede proporcionar herramientas para facilitar estas interacciones, pero no garantiza el cumplimiento de acuerdos privados ni asume automáticamente responsabilidad por disputas entre usuarios."
+          }
+        ],
+        "bullets": [
+          "Proporcionar información honesta y no engañosa sobre tu identidad, experiencia y servicios.",
+          "Respetar los derechos, la privacidad y la propiedad intelectual de otros usuarios.",
+          "Utilizar la plataforma únicamente para fines legales y autorizados.",
+          "Mantener una comunicación respetuosa y profesional con otros usuarios.",
+          "No ofrecer servicios para los que no dispongas de las cualificaciones o autorizaciones necesarias.",
+          "Resolver de buena fe cualquier desacuerdo relacionado con acuerdos celebrados directamente con otros usuarios."
+        ],
+        "note": "TrainElitePro se reserva el derecho de revisar reportes de conducta inapropiada y tomar medidas razonables cuando sea necesario para proteger a los usuarios y la integridad de la plataforma."
+      },
+      {
+        "heading": "4. Aviso sobre Actividad Física, Salud y Nutrición",
+        "paragraphs": [
+          "TrainElitePro es una herramienta tecnológica de gestión y organización de servicios de entrenamiento. La información, las rutinas, los planes de alimentación, las evaluaciones y otros materiales disponibles en la plataforma tienen fines informativos y de organización, y no constituyen asesoramiento médico, diagnóstico, tratamiento ni atención sanitaria.",
+          "La actividad física y los cambios en la alimentación pueden implicar riesgos, especialmente cuando existen lesiones, enfermedades, limitaciones físicas, alergias u otras circunstancias individuales. Debes consultar a un médico u otro profesional sanitario cualificado antes de comenzar un programa de ejercicio o modificar significativamente tu alimentación cuando sea apropiado.",
+          "Los entrenadores son responsables de actuar dentro de los límites de sus competencias profesionales. La disponibilidad de herramientas de entrenamiento o nutrición en la plataforma no convierte a TrainElitePro en un proveedor de servicios médicos, nutricionales o sanitarios."
+        ],
+        "subsections": [
+          {
+            "heading": "4.1 Ausencia de Garantía de Resultados",
+            "text": "Los resultados del entrenamiento y de los cambios en los hábitos alimenticios varían entre personas. Dependen de múltiples factores, como la condición física, la constancia, la alimentación, el descanso, el historial médico y otras circunstancias individuales. No garantizamos resultados específicos, pérdida de peso, aumento de masa muscular, mejoras de rendimiento ni ningún otro resultado físico o de salud."
+          },
+          {
+            "heading": "4.2 Asunción de los Riesgos del Ejercicio",
+            "text": "Al participar en actividades físicas, reconoces que el ejercicio puede implicar riesgos inherentes, como fatiga, lesiones, accidentes o complicaciones de salud. Eres responsable de evaluar tu capacidad para realizar cada actividad, utilizar el equipo de forma adecuada, respetar tus límites y detenerte cuando experimentes dolor, mareos, dificultad para respirar u otros síntomas preocupantes. Busca atención médica cuando sea necesario."
+          },
+          {
+            "heading": "4.3 Exactitud de la Información Proporcionada por los Usuarios",
+            "text": "Eres responsable de la exactitud y actualización de la información que compartes con tu entrenador o introduces en la plataforma. La información incompleta o incorrecta puede afectar a la idoneidad de las rutinas y recomendaciones. No debes ocultar deliberadamente información relevante que pueda afectar a tu seguridad durante el entrenamiento."
+          }
+        ],
+        "note": "Nunca ignores el consejo de un profesional sanitario ni retrases la búsqueda de atención médica por información, recomendaciones o materiales disponibles en TrainElitePro."
+      },
+      {
+        "heading": "5. Suscripciones, Pagos y Facturación",
+        "paragraphs": [
+          "TrainElitePro puede ofrecer diferentes planes de suscripción, niveles de acceso o funciones de pago. Los precios, límites, características y condiciones de cada plan se mostrarán en la plataforma antes de completar la contratación.",
+          "Al contratar un plan de pago, autorizas el procesamiento del pago correspondiente mediante el método de pago disponible y seleccionado. El acceso a determinadas funciones puede depender de la confirmación del pago, la verificación manual o el estado de la suscripción.",
+          "Los pagos pueden procesarse mediante proveedores externos o métodos de pago alternativos, como transferencias bancarias, cuando estén disponibles. El uso de estos servicios puede estar sujeto a los términos y políticas de los respectivos proveedores."
+        ],
+        "subsections": [
+          {
+            "heading": "5.1 Autorización de Pago",
+            "text": "Al realizar una compra o suscripción, confirmas que tienes autorización para utilizar el método de pago seleccionado. Aceptas proporcionar la información necesaria para completar la transacción y pagar los importes aplicables, incluidos los impuestos o cargos adicionales que correspondan y que se hayan comunicado antes del pago."
+          },
+          {
+            "heading": "5.2 Transferencias Bancarias y Verificación Manual",
+            "text": "Cuando se ofrezca la opción de transferencia bancaria, es posible que debas proporcionar un comprobante o referencia de pago para facilitar la verificación. El acceso a las funciones de pago puede permanecer pendiente hasta que confirmemos la recepción y validación del importe correspondiente. La presentación de un comprobante no garantiza por sí sola la aprobación del pago."
+          },
+          {
+            "heading": "5.3 Límites de Suscripción",
+            "text": "Los planes pueden incluir límites específicos sobre el número de clientes, rutinas, evaluaciones, funciones u otros recursos disponibles. Estos límites se indicarán en la descripción del plan correspondiente. Si superas los límites de tu plan, es posible que debas actualizar tu suscripción o reducir el uso de las funciones afectadas para continuar utilizándolas."
+          },
+          {
+            "heading": "5.4 Cambios de Precios y Planes",
+            "text": "Podemos modificar los precios, las características o las condiciones de los planes para futuras contrataciones o renovaciones. Cuando un cambio afecte a una suscripción activa, proporcionaremos la notificación que corresponda conforme a la legislación aplicable y a las condiciones de tu plan. Los cambios no se aplicarán retroactivamente cuando la legislación lo prohíba."
+          },
+          {
+            "heading": "5.5 Impuestos y Cargos Adicionales",
+            "text": "Los precios pueden estar sujetos a impuestos, tasas bancarias, comisiones de procesamiento u otros cargos aplicables según tu ubicación y el método de pago utilizado. Cuando corresponda, estos importes se mostrarán durante el proceso de compra o serán determinados por el proveedor de pago correspondiente."
+          }
+        ],
+        "note": "Debes revisar cuidadosamente los detalles del plan, el precio, los límites y las condiciones de pago antes de confirmar una compra."
+      },
+      {
+        "heading": "6. Cancelaciones, Reembolsos y Cambios de Suscripción",
+        "paragraphs": [
+          "Las condiciones de cancelación y reembolso pueden depender del plan contratado, del método de pago utilizado, del momento en que se presente la solicitud y de la legislación de protección al consumidor aplicable.",
+          "La cancelación de una suscripción no implica necesariamente un reembolso automático de los importes ya pagados. Cuando corresponda, el acceso a las funciones de pago podrá mantenerse hasta el final del período contratado, salvo que se indique lo contrario o que la legislación aplicable exija otro tratamiento."
+        ],
+        "subsections": [
+          {
+            "heading": "6.1 Solicitud de Cancelación",
+            "text": "Puedes solicitar la cancelación de tu suscripción mediante los mecanismos disponibles en tu cuenta o contactándonos a través de los canales de soporte indicados en la plataforma. La solicitud puede requerir un plazo razonable de procesamiento. Debes revisar si tu plan incluye renovación automática y realizar la solicitud con suficiente antelación para evitar un nuevo cargo cuando corresponda."
+          },
+          {
+            "heading": "6.2 Solicitudes de Reembolso",
+            "text": "Si deseas solicitar un reembolso, debes ponerte en contacto con nosotros e incluir información suficiente para identificar la transacción. Evaluaremos la solicitud de acuerdo con las condiciones del plan, el estado del servicio, las circunstancias de la compra y los derechos que te correspondan conforme a la legislación aplicable. Los pagos procesados por terceros también pueden estar sujetos a sus propios procedimientos."
+          },
+          {
+            "heading": "6.3 Derechos Legales de los Consumidores",
+            "text": "Nada de lo dispuesto en estos términos pretende excluir, limitar o sustituir los derechos de los consumidores que no puedan excluirse legalmente. Si la legislación de tu país o región te concede derechos específicos de cancelación, desistimiento, reembolso o garantía, dichos derechos prevalecerán en la medida en que sean aplicables."
+          }
+        ],
+        "note": "Para evitar dudas, consulta las condiciones específicas de tu plan antes de realizar el pago. Las políticas de reembolso deben interpretarse siempre de acuerdo con la legislación aplicable."
+      },
+      {
+        "heading": "7. Contenido de los Usuarios y Propiedad Intelectual",
+        "paragraphs": [
+          "La plataforma puede permitirte cargar, crear, almacenar o compartir contenido, como fotografías, textos, rutinas, planes de alimentación, evaluaciones, documentos y otra información relacionada con tus actividades.",
+          "Conservas los derechos que tengas sobre el contenido que crees o cargues, sujeto a los derechos de terceros y a las licencias necesarias para que podamos operar la plataforma. Al proporcionar contenido, nos autorizas a alojarlo, almacenarlo, procesarlo, reproducirlo y mostrarlo en la medida razonablemente necesaria para ofrecer, mantener y proteger nuestros servicios."
+        ],
+        "subsections": [
+          {
+            "heading": "7.1 Responsabilidad sobre el Contenido Cargado",
+            "text": "Eres responsable de asegurarte de que tienes los derechos, permisos y autorizaciones necesarios para cargar y compartir cualquier contenido. No debes proporcionar material que infrinja derechos de autor, marcas registradas, derechos de privacidad, derechos de imagen u otros derechos de terceros."
+          },
+          {
+            "heading": "7.2 Contenido Prohibido",
+            "text": "No puedes cargar ni compartir contenido ilegal, abusivo, discriminatorio, amenazante, fraudulento, engañoso, difamatorio, sexualmente explotador o que infrinja los derechos de otras personas. También está prohibido compartir información personal o confidencial de terceros sin una base legal o autorización adecuada."
+          },
+          {
+            "heading": "7.3 Comentarios y Sugerencias sobre la Plataforma",
+            "text": "Si nos envías comentarios, ideas o sugerencias sobre TrainElitePro, podremos utilizarlos para mejorar nuestros servicios sin obligación de compensarte, salvo que la legislación aplicable establezca lo contrario. No estás obligado a proporcionarnos comentarios ni a concedernos derechos sobre contenido que no hayas autorizado expresamente."
+          }
+        ],
+        "note": "Podemos retirar contenido o restringir su disponibilidad cuando consideremos razonablemente que infringe estos términos, la legislación aplicable o los derechos de terceros."
+      },
+      {
+        "heading": "8. Actividades Prohibidas y Uso Aceptable",
+        "paragraphs": [
+          "Debes utilizar TrainElitePro de forma responsable y únicamente para los fines previstos. No debes interferir con el funcionamiento de la plataforma, comprometer su seguridad ni utilizarla de una manera que pueda perjudicar a otros usuarios o al servicio.",
+          "Las siguientes actividades están prohibidas, sin perjuicio de otras restricciones establecidas en estos términos o en la legislación aplicable:"
+        ],
+        "bullets": [
+          "Utilizar la plataforma para cualquier actividad ilegal, fraudulenta o no autorizada.",
+          "Acceder o intentar acceder a cuentas, sistemas, datos o áreas restringidas de otros usuarios sin autorización.",
+          "Interferir con la seguridad, disponibilidad, estabilidad o funcionamiento de la plataforma.",
+          "Introducir virus, malware, código malicioso o cualquier otro elemento diseñado para dañar sistemas o datos.",
+          "Realizar ingeniería inversa, descompilar, copiar o intentar extraer el código fuente de la plataforma, salvo cuando la legislación aplicable permita expresamente dicha actividad.",
+          "Utilizar sistemas automatizados, bots, scripts o herramientas de extracción de datos para acceder al servicio de forma abusiva o no autorizada.",
+          "Recopilar, utilizar, divulgar o distribuir información personal de otros usuarios sin una base legal o autorización adecuada.",
+          "Suplantar a otra persona, falsificar credenciales o proporcionar información deliberadamente engañosa.",
+          "Publicar contenido que infrinja derechos de propiedad intelectual, privacidad, imagen u otros derechos de terceros.",
+          "Acosar, amenazar, discriminar, intimidar o abusar de otros usuarios.",
+          "Revender, sublicenciar, alquilar o explotar comercialmente el acceso a la plataforma sin autorización escrita.",
+          "Intentar eludir límites de suscripción, controles de acceso, medidas de seguridad o mecanismos de pago."
+        ],
+        "note": "Podemos investigar posibles infracciones y tomar medidas proporcionales, incluidas advertencias, restricciones temporales, suspensión o cancelación de cuentas, según la gravedad del caso y la legislación aplicable."
+      },
+      {
+        "heading": "9. Disponibilidad de la Plataforma y Cambios en el Servicio",
+        "paragraphs": [
+          "Nos esforzamos por mantener TrainElitePro disponible y funcionando correctamente, pero no garantizamos que el servicio esté libre de interrupciones, errores, retrasos o problemas técnicos.",
+          "El acceso a la plataforma puede verse afectado por mantenimiento, actualizaciones, problemas de infraestructura, fallos de proveedores externos, incidencias de red, ciberataques, acontecimientos fuera de nuestro control u otras circunstancias técnicas u operativas."
+        ],
+        "subsections": [
+          {
+            "heading": "9.1 Mantenimiento y Actualizaciones",
+            "text": "Podemos realizar tareas de mantenimiento, actualizaciones de seguridad, mejoras técnicas o modificaciones funcionales que requieran interrupciones temporales o cambios en la disponibilidad de determinadas funciones. Cuando sea razonablemente posible, procuraremos reducir las interrupciones y comunicar los cambios relevantes."
+          },
+          {
+            "heading": "9.2 Dependencias de Terceros",
+            "text": "TrainElitePro puede depender de servicios externos para funciones como alojamiento, almacenamiento de datos, autenticación, procesamiento de pagos, comunicaciones y otros servicios tecnológicos. No controlamos completamente la disponibilidad ni las operaciones de estos proveedores. El uso de servicios de terceros puede estar sujeto a sus propios términos y políticas."
+          }
+        ],
+        "note": "No garantizamos disponibilidad ininterrumpida ni que todas las funciones permanezcan disponibles de forma permanente. Sin embargo, cualquier modificación o interrupción se gestionará de acuerdo con nuestras obligaciones legales."
+      },
+      {
+        "heading": "10. Suspensión y Cancelación de Cuentas",
+        "paragraphs": [
+          "Podemos suspender, restringir o cancelar una cuenta cuando tengamos motivos razonables para considerar que el usuario ha incumplido estos términos, ha realizado actividades ilegales, ha comprometido la seguridad de la plataforma o ha utilizado el servicio de forma que pueda causar daños a otros usuarios o a TrainElitePro.",
+          "Cuando sea razonablemente posible y legalmente permitido, intentaremos informar al usuario de la medida adoptada y del motivo correspondiente. En determinadas circunstancias, como riesgos de seguridad, fraude, obligaciones legales o amenazas inmediatas, puede ser necesario actuar sin notificación previa."
+        ],
+        "subsections": [
+          {
+            "heading": "10.1 Efectos de la Cancelación",
+            "text": "Cuando una cuenta sea suspendida o cancelada, el usuario puede perder el acceso a determinadas funciones, datos o contenidos asociados a ella. La conservación, exportación o eliminación de datos se gestionará de acuerdo con nuestra Política de Privacidad y la legislación aplicable. La cancelación de una cuenta no elimina las obligaciones de pago que ya se hayan generado legalmente."
+          },
+          {
+            "heading": "10.2 Registro Posterior",
+            "text": "Si tu cuenta ha sido suspendida o cancelada por una infracción, no debes crear otra cuenta para eludir la medida adoptada. Podemos rechazar nuevos registros cuando existan motivos legítimos para hacerlo y siempre dentro de los límites establecidos por la legislación aplicable."
+          }
+        ],
+        "note": "Puedes dejar de utilizar TrainElitePro y solicitar la eliminación de tu cuenta conforme a los procedimientos y condiciones establecidos en nuestra Política de Privacidad."
+      },
+      {
+        "heading": "11. Limitación de Responsabilidad",
+        "paragraphs": [
+          "En la medida permitida por la legislación aplicable, TrainElitePro y sus operadores no serán responsables de daños indirectos, incidentales, especiales, punitivos o consecuenciales, pérdida de beneficios, pérdida de oportunidades comerciales, pérdida de datos o interrupciones de actividad derivadas del uso o la imposibilidad de utilizar la plataforma.",
+          "Tampoco asumimos responsabilidad por la conducta, los servicios, las recomendaciones, las declaraciones o los acuerdos celebrados directamente entre usuarios, incluidos entrenadores y clientes, salvo cuando la legislación aplicable establezca expresamente lo contrario.",
+          "La plataforma se proporciona según su disponibilidad y estado operativo. Aunque tomamos medidas razonables para mantener su seguridad y funcionamiento, no garantizamos que esté libre de errores, interrupciones, vulnerabilidades o componentes perjudiciales."
+        ],
+        "subsections": [
+          {
+            "heading": "11.1 Responsabilidad del Usuario",
+            "text": "Eres responsable de cómo utilizas la plataforma, de las decisiones que tomas a partir de la información disponible y de los acuerdos que celebras con otros usuarios. Debes utilizar tu propio criterio y buscar asesoramiento profesional cuando sea necesario."
+          },
+          {
+            "heading": "11.2 Ausencia de Garantía Médica o Profesional",
+            "text": "TrainElitePro no garantiza la exactitud, integridad, idoneidad ni eficacia de las recomendaciones de entrenamiento, nutrición o bienestar proporcionadas por usuarios o disponibles en la plataforma. Los entrenadores son responsables de los servicios que ofrecen y los clientes deben evaluar si dichos servicios son adecuados para sus circunstancias personales."
+          }
+        ],
+        "note": "Nada de lo dispuesto en estos términos excluye o limita la responsabilidad que no pueda excluirse o limitarse legalmente, incluidos los derechos obligatorios de los consumidores y cualquier responsabilidad por dolo, negligencia grave u otros supuestos cuando la legislación aplicable lo prohíba."
+      },
+      {
+        "heading": "12. Legislación Aplicable y Resolución de Disputas",
+        "paragraphs": [
+          "Estos términos se interpretarán de acuerdo con la legislación aplicable al operador de TrainElitePro y a la relación contractual correspondiente. La legislación y jurisdicción concretas deberán determinarse teniendo en cuenta el lugar de establecimiento del operador, la ubicación del usuario y las normas imperativas de protección al consumidor que puedan resultar aplicables.",
+          "Si surge una disputa relacionada con TrainElitePro, recomendamos que las partes intenten resolverla de manera razonable y de buena fe antes de iniciar procedimientos formales."
+        ],
+        "subsections": [
+          {
+            "heading": "12.1 Resolución Informal",
+            "text": "Si tienes una queja o disputa relacionada con la plataforma, puedes contactarnos a través de los canales de comunicación indicados en esta página. Procuraremos revisar el asunto y buscar una solución razonable. Para facilitar la revisión, incluye una descripción clara del problema y cualquier información relevante, evitando compartir datos personales innecesarios."
+          },
+          {
+            "heading": "12.2 Derechos de los Consumidores",
+            "text": "Si eres consumidor, puedes conservar los derechos y protecciones que te otorgue la legislación de tu país o región. Ninguna disposición de estos términos pretende obligarte a renunciar a derechos legales que no puedan ser excluidos mediante contrato. Cuando existan normas obligatorias de protección al consumidor, estas prevalecerán sobre cualquier disposición incompatible de estos términos."
+          }
+        ],
+        "note": "La legislación aplicable y cualquier tribunal competente deberán determinarse de acuerdo con la entidad que opere TrainElitePro y las normas legales pertinentes. Esta sección debe revisarse antes de publicar los términos definitivos."
+      }
+    ],
+    "disclaimer": {
+      "title": "Aviso Legal y de Actividad Física Importante",
+      "content": "TrainElitePro proporciona herramientas digitales para gestionar actividades de entrenamiento y facilitar la comunicación entre entrenadores y clientes. No somos un proveedor de servicios médicos ni garantizamos resultados físicos, de salud o rendimiento. La actividad física y los cambios nutricionales pueden implicar riesgos. Consulta a un profesional sanitario cualificado cuando sea necesario y asegúrate de que cualquier entrenador con el que trabajes disponga de las cualificaciones y autorizaciones correspondientes. Los usuarios son responsables de sus decisiones, de la información que proporcionan y de los acuerdos que celebran directamente con otros usuarios. Los derechos legales que no puedan excluirse o limitarse conforme a la legislación aplicable permanecerán vigentes."
+    },
+    "contact": {
+      "title": "¿Tienes Preguntas sobre Estos Términos?",
+      "description": "Si tienes preguntas, necesitas aclaraciones o deseas comunicar un problema relacionado con estos Términos de Servicio, puedes ponerte en contacto con nuestro equipo a través del siguiente correo electrónico:",
+      "email": "privacy@trainelitepro.com"
+    }
+  }
+,
+ 
+  "cookiesPage": {
+    "title": "Política de Cookies",
+    "intro": "Conoce cómo TrainElitePro utiliza cookies y tecnologías similares para garantizar el funcionamiento de la plataforma, mejorar tu experiencia y proteger tu cuenta.",
+    "lastUpdatedLabel": "ÚLTIMA ACTUALIZACIÓN",
+    "lastUpdated": "26 de diciembre de 2026",
+    "overview": {
+      "title": "Acerca de Esta Política de Cookies",
+      "content": "Esta Política de Cookies explica qué son las cookies, cómo pueden utilizarse cuando visitas o interactúas con TrainElitePro y qué opciones tienes para gestionar su uso. Las cookies son pequeños archivos de texto que los sitios web almacenan en tu dispositivo. También pueden utilizarse tecnologías similares, como el almacenamiento local, el almacenamiento de sesión y los píxeles de seguimiento, con fines relacionados. Nuestro objetivo es utilizar estas tecnologías de manera responsable, transparente y únicamente cuando sean apropiadas para nuestros servicios."
+    },
+    "typesLabel": "CATEGORÍAS DE COOKIES",
+    "typesTitle": "Conoce los Tipos de Cookies",
+    "typesDescription": "Los diferentes tipos de cookies cumplen distintas funciones. Algunas son necesarias para que la plataforma funcione, mientras que otras pueden ayudarnos a comprender el uso del servicio o mejorarlo cuando estén habilitadas.",
+    "types": [
+      {
+        "title": "Cookies Estrictamente Necesarias",
+        "description": "Estas cookies permiten las operaciones esenciales de la plataforma, como la autenticación de cuentas, la gestión de sesiones, la seguridad y el acceso a áreas protegidas. Sin ellas, determinadas funciones podrían no funcionar correctamente.",
+        "status": "Funciones esenciales"
+      },
+      {
+        "title": "Cookies Funcionales",
+        "description": "Estas tecnologías pueden recordar tus preferencias y configuraciones, como el idioma seleccionado u otras opciones de la interfaz, para ofrecerte una experiencia más consistente y cómoda.",
+        "status": "Gestión de preferencias"
+      },
+      {
+        "title": "Cookies Analíticas",
+        "description": "Si se habilitan herramientas de análisis, estas cookies pueden ayudarnos a comprender cómo interactúan los visitantes con TrainElitePro, qué páginas utilizan y dónde podrían ser necesarias mejoras. La información puede agregarse o utilizarse para evaluar el rendimiento de la plataforma.",
+        "status": "Solo cuando estén habilitadas"
+      },
+      {
+        "title": "Cookies Publicitarias y de Segmentación",
+        "description": "Si incorporamos tecnologías publicitarias o de marketing, estas pueden utilizarse para medir el rendimiento de campañas o proporcionar contenido promocional más relevante. Estas tecnologías solo deben activarse cuando exista el consentimiento adecuado u otra base legal válida, según corresponda.",
+        "status": "Solo cuando estén habilitadas"
+      }
+    ],
+    "detailsLabel": "MÁS INFORMACIÓN",
+    "detailsTitle": "Cómo Utilizamos las Cookies",
+    "sections": [
+      {
+        "heading": "1. ¿Qué Son las Cookies?",
+        "paragraphs": [
+          "Las cookies son pequeños archivos de texto que un sitio web puede almacenar en tu ordenador, teléfono inteligente, tableta u otro dispositivo conectado a Internet. Permiten que los sitios web reconozcan un navegador o recuerden determinada información entre visitas.",
+          "Las cookies pueden ser temporales o persistentes. Las cookies de sesión generalmente se eliminan cuando cierras el navegador, mientras que las cookies persistentes pueden permanecer en tu dispositivo hasta que caduquen o las elimines manualmente.",
+          "Normalmente, las cookies no contienen información que te identifique directamente por tu nombre. Sin embargo, la información recopilada mediante cookies puede asociarse a una cuenta u otros datos personales, dependiendo de cómo esté configurado el servicio."
+        ],
+        "note": "En esta política, las referencias a cookies también pueden incluir tecnologías similares que almacenan o acceden a información en tu dispositivo."
+      },
+      {
+        "heading": "2. Por Qué TrainElitePro Puede Utilizar Cookies",
+        "paragraphs": [
+          "Podemos utilizar cookies y tecnologías similares para operar TrainElitePro, mantener sesiones de usuario seguras, recordar preferencias y permitir el funcionamiento de nuestro sitio web y aplicación.",
+          "Dependiendo de los servicios y tecnologías que configuremos, las cookies también pueden ayudarnos a comprender cómo los usuarios interactúan con la plataforma, identificar problemas técnicos, evaluar el rendimiento y mejorar la experiencia general.",
+          "Nuestro objetivo es limitar el uso de cookies a finalidades relacionadas con el funcionamiento, la seguridad, la mejora y las actividades comerciales legítimas de TrainElitePro."
+        ],
+        "note": "Las cookies y tecnologías utilizadas pueden cambiar a medida que evoluciona nuestra plataforma. Actualizaremos esta política cuando se produzcan cambios importantes."
+      },
+      {
+        "heading": "3. Cookies Esenciales y Autenticación",
+        "paragraphs": [
+          "Algunas cookies y tecnologías de almacenamiento pueden ser necesarias para que la plataforma funcione correctamente. Pueden permitir mantener sesiones de inicio de sesión, gestionar la autenticación, aplicar controles de seguridad y acceder a áreas específicas de la cuenta.",
+          "Por ejemplo, cuando inicias sesión en TrainElitePro, las tecnologías utilizadas por nuestro sistema de autenticación pueden ayudar a mantener tu sesión activa para que no tengas que iniciar sesión nuevamente cada vez que cambias de página.",
+          "Estas tecnologías también pueden ayudar a proteger las cuentas, prevenir accesos no autorizados, mantener la integridad de las sesiones y permitir otras operaciones esenciales de la plataforma."
+        ],
+        "subsections": [
+          {
+            "heading": "3.1 Sesiones de Cuenta",
+            "text": "Las tecnologías relacionadas con las sesiones pueden ayudar a mantener tu estado de inicio de sesión mientras utilizas la plataforma. Pueden utilizarse para reconocer una sesión autenticada y permitir el acceso a las funciones asociadas a tu cuenta."
+          },
+          {
+            "heading": "3.2 Seguridad y Protección",
+            "text": "Las tecnologías relacionadas con la seguridad pueden ayudar a detectar actividades sospechosas, proteger los procesos de autenticación, reducir los accesos no autorizados y mantener la integridad de las sesiones de la plataforma."
+          },
+          {
+            "heading": "3.3 Almacenamiento Esencial",
+            "text": "Parte de la información puede almacenarse en el navegador en lugar de utilizar cookies tradicionales. Esto puede incluir información relacionada con las sesiones o configuraciones necesarias para el funcionamiento de la aplicación. Este tipo de almacenamiento puede estar sujeto a consideraciones y controles similares."
+          }
+        ],
+        "note": "Desactivar las cookies esenciales o las tecnologías de almacenamiento necesarias puede impedir que inicies sesión o utilices determinadas funciones. Estas tecnologías no están destinadas a fines publicitarios opcionales."
+      },
+      {
+        "heading": "4. Preferencias y Tecnologías Funcionales",
+        "paragraphs": [
+          "Las cookies funcionales y tecnologías similares pueden ayudar a recordar las elecciones que realizas al utilizar TrainElitePro. Esto puede incluir preferencias de idioma, configuraciones de interfaz u otras opciones diseñadas para facilitar el uso de la plataforma.",
+          "Recordar estas preferencias reduce la necesidad de configurar repetidamente las mismas opciones y permite ofrecer una experiencia más consistente cuando vuelves a visitar la plataforma.",
+          "Si estas tecnologías se desactivan o eliminan, es posible que tengas que volver a seleccionar determinadas preferencias."
+        ],
+        "note": "Las preferencias almacenadas dependerán de las funciones habilitadas en la versión actual de TrainElitePro."
+      },
+      {
+        "heading": "5. Tecnologías de Análisis y Rendimiento",
+        "paragraphs": [
+          "Si configuramos servicios de análisis, podemos utilizar cookies o tecnologías similares para comprender cómo los visitantes utilizan TrainElitePro y cómo funciona la plataforma.",
+          "Esta información puede incluir páginas visitadas, patrones generales de interacción, información del navegador y dispositivo, fuentes de referencia, tendencias generales de uso y eventos técnicos. Puede ayudarnos a identificar errores, comprender qué funciones son útiles y mejorar la navegación y el rendimiento.",
+          "La información analítica puede agregarse o procesarse para evaluar el uso de la plataforma. Cuando la legislación aplicable lo exija, las tecnologías analíticas no esenciales solo se utilizarán después de obtener el consentimiento necesario."
+        ],
+        "note": "Esta política no significa que las cookies analíticas estén actualmente activas. Su utilización depende de los servicios de análisis que realmente estén instalados y habilitados en la plataforma."
+      },
+      {
+        "heading": "6. Cookies y Servicios de Terceros",
+        "paragraphs": [
+          "Algunas funciones de TrainElitePro pueden depender de proveedores de servicios externos. Dependiendo de los servicios integrados en la plataforma, estos proveedores pueden utilizar cookies o tecnologías similares cuando se accede a sus servicios.",
+          "Algunos ejemplos pueden incluir servicios de autenticación, proveedores de pago, alojamiento e infraestructura, contenido integrado, herramientas de análisis u otras integraciones.",
+          "Los proveedores externos operan de acuerdo con sus propias políticas de privacidad y términos de servicio. No controlamos todas las tecnologías ni las actividades de tratamiento de datos que estos proveedores realizan de manera independiente.",
+          "Cuando corresponda, recomendamos revisar las políticas de privacidad y cookies de los servicios externos pertinentes para comprender cómo gestionan la información."
+        ],
+        "note": "La presencia de una integración de terceros no significa necesariamente que esta instale cookies en cada visita. Su comportamiento real depende de la integración y de su configuración."
+      },
+      {
+        "heading": "7. Gestión y Control de Cookies",
+        "paragraphs": [
+          "Puedes gestionar las cookies mediante la configuración de tu navegador. La mayoría de los navegadores modernos permiten consultar, bloquear, restringir o eliminar las cookies almacenadas en tu dispositivo.",
+          "Dependiendo del navegador, puedes configurar reglas diferentes para determinados sitios web, bloquear cookies de terceros o eliminar automáticamente las cookies al cerrar el navegador.",
+          "Si TrainElitePro ofrece una herramienta de preferencias o gestión del consentimiento de cookies, también podrás utilizarla para revisar o modificar tus elecciones respecto a las tecnologías no esenciales."
+        ],
+        "bullets": [
+          "Revisar la configuración de privacidad o seguridad de tu navegador.",
+          "Bloquear o restringir las cookies de sitios web seleccionados.",
+          "Eliminar las cookies existentes y los datos de navegación de tu dispositivo.",
+          "Configurar tu navegador para que te avise cuando se almacenen cookies, si esta opción está disponible.",
+          "Utilizar los controles de preferencias de cookies disponibles en TrainElitePro para gestionar las tecnologías opcionales."
+        ],
+        "note": "Bloquear o eliminar cookies puede afectar tu experiencia. Las funciones esenciales de autenticación, sesión y seguridad pueden dejar de funcionar correctamente si se desactivan las tecnologías de las que dependen."
+      },
+      {
+        "heading": "8. Conservación de Cookies y Protección de Datos",
+        "paragraphs": [
+          "El tiempo durante el cual una cookie permanece en tu dispositivo depende de si es una cookie de sesión o persistente, de su finalidad y de la configuración de caducidad establecida por el servicio correspondiente.",
+          "Las cookies de sesión generalmente caducan cuando cierras el navegador. Las cookies persistentes pueden permanecer hasta la fecha de expiración indicada o hasta que las elimines manualmente.",
+          "La información recopilada mediante cookies y tecnologías similares puede conservarse durante el tiempo razonablemente necesario para cumplir la finalidad para la que fue recopilada, de acuerdo con los requisitos legales aplicables y nuestras prácticas de conservación de datos.",
+          "Adoptamos medidas técnicas y organizativas razonables para proteger la información procesada a través de TrainElitePro. Sin embargo, ningún sitio web, servicio en línea o método de almacenamiento electrónico puede garantizar una seguridad absoluta."
+        ],
+        "note": "Para obtener más información sobre datos personales, conservación de información, seguridad y tus derechos de privacidad, consulta nuestra Política de Privacidad."
+      },
+      {
+        "heading": "9. Usuarios Internacionales y Requisitos Legales",
+        "paragraphs": [
+          "TrainElitePro puede ser utilizado por personas ubicadas en diferentes países y regiones. Los requisitos relacionados con cookies y tecnologías de seguimiento pueden variar según tu ubicación y las leyes de privacidad y protección de datos aplicables.",
+          "Cuando la legislación lo exija, solicitaremos el consentimiento correspondiente antes de utilizar cookies no esenciales o tecnologías similares. Dependiendo de las leyes aplicables, también puedes tener derecho a retirar tu consentimiento o modificar tus preferencias.",
+          "Nada de lo dispuesto en esta política pretende eliminar o limitar derechos de privacidad que legalmente no puedan excluirse."
+        ],
+        "note": "Los requisitos específicos de consentimiento y los controles disponibles pueden depender de tu ubicación y de las tecnologías utilizadas en la plataforma."
+      },
+      {
+        "heading": "10. Cambios en Esta Política de Cookies",
+        "paragraphs": [
+          "Podemos actualizar esta Política de Cookies periódicamente para reflejar cambios en nuestra plataforma, las tecnologías que utilizamos, las integraciones de terceros, nuestras prácticas operativas o los requisitos legales.",
+          "Cuando realicemos cambios, actualizaremos la fecha de última modificación que aparece en esta página. Si un cambio afecta significativamente al uso de cookies opcionales o tecnologías similares, tomaremos medidas razonables para proporcionar información adicional u obtener el consentimiento correspondiente cuando sea necesario.",
+          "Te recomendamos revisar esta página periódicamente para mantenerte informado sobre cómo pueden utilizarse las cookies y tecnologías similares."
+        ],
+        "note": "El uso continuado de TrainElitePro no sustituye la obtención del consentimiento cuando este sea legalmente obligatorio."
+      }
+    ],
+    "howToManage": {
+      "title": "Cómo Gestionar la Configuración de Cookies",
+      "content": "Puedes controlar muchas opciones de cookies directamente desde tu navegador web. Las opciones disponibles dependen del navegador y del dispositivo que utilices. También puedes gestionar las cookies opcionales mediante una herramienta de consentimiento o preferencias, si TrainElitePro pone una a tu disposición.",
+      "bullets": [
+        "Abre la configuración o las preferencias de tu navegador.",
+        "Busca la sección de privacidad, seguridad o gestión de cookies.",
+        "Revisa las cookies almacenadas y elige si deseas bloquearlas o eliminarlas.",
+        "Comprueba si tu navegador permite configurar controles independientes para las cookies de terceros.",
+        "Si TrainElitePro dispone de una herramienta de consentimiento de cookies, utilízala para revisar tus preferencias sobre las cookies opcionales."
+      ],
+      "note": "Recuerda que desactivar las cookies esenciales puede afectar las sesiones de inicio de sesión, el acceso a tu cuenta, la seguridad y otras funciones importantes de la plataforma."
+    },
+    "contact": {
+      "title": "¿Tienes Preguntas sobre las Cookies?",
+      "description": "Si tienes preguntas sobre esta Política de Cookies o sobre cómo TrainElitePro utiliza cookies y tecnologías similares, ponte en contacto con nuestro equipo:",
+      "email": "privacy@trainelitepro.com"
+    }
+  }
 }

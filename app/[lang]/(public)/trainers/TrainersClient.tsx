@@ -139,26 +139,31 @@ export default function TrainersPage({ dict }: { dict: any }) {
             value={selectedCountry}
             onChange={(e) => {
               setSelectedCountry(e.target.value as CountryName | "All");
-              setSelectedRegion("All"); // Reset region when country changes
+              setSelectedRegion("All");
             }}
           >
-            <option value="All">All Countries</option>
+            <option value="All">{t.filters.allCountries}</option>
             {COUNTRIES.map((country) => (
-              <option key={country} value={country}>{country}</option>
+              <option key={country} value={country}>
+                {dict.registerPage?.countries?.[country] ?? country}
+              </option>
             ))}
           </select>
 
-          {/* Region Select (Dynamic) */}
+          {/* Region Select */}
           <select
             disabled={selectedCountry === "All"}
             className="w-full md:w-auto px-4 py-2.5 rounded-xl bg-[#161616] text-white border border-gray-800 focus:outline-none disabled:opacity-30 transition"
             value={selectedRegion}
             onChange={(e) => setSelectedRegion(e.target.value)}
           >
-            <option value="All">All Regions</option>
-            {selectedCountry !== "All" && LOCATIONS_DATA[selectedCountry].map((reg) => (
-              <option key={reg} value={reg}>{reg}</option>
-            ))}
+            <option value="All">{t.filters.allRegions}</option>
+            {selectedCountry !== "All" &&
+              LOCATIONS_DATA[selectedCountry].map((region) => (
+                <option key={region} value={region}>
+                  {dict.registerPage?.regions?.[region] ?? region}
+                </option>
+              ))}
           </select>
         </div>
 

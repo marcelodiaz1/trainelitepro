@@ -3,8 +3,8 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { Check } from "lucide-react";
 import LocalizedLink from "@/components/LocalizedLink";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { createClient } from "@supabase/supabase-js";
 
@@ -18,51 +18,132 @@ type PricingPlan = {
   title: string;
   price: string;
   features: string[];
+  trainee_limit?: number | null;
+  routine_limit?: number | null;
+  evaluation_limit?: number | null;
+  meal_plan_limit?: number | null;
+  meal_limit?: number | null;
+  plan_limit?: number | null;
+  payment_method?: string | null;
+  show_bank_details?: boolean | null;
 };
+
+type FeatureKey =
+  | "trainees"
+  | "evaluations"
+  | "mealPlans"
+  | "workoutRoutines"
+  | "subscriptionPlans"
+  | "meals";
 
 export default function PricingClient({ dict }: { dict: any }) {
   const [plans, setPlans] = useState<PricingPlan[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   const t = dict?.pricingPage;
+
+  function translatePlanName(name: string) {
+    return t?.planNames?.[name] || name;
+  }
+
+  function translateFeature(feature: string) {
+    const translations = t?.planFeatures;
+
+    if (!translations) return feature;
+
+    const managedMatch = feature.match(
+      /^Manage up to\s+(\d+)\s+(.+)$/i
+    );
+
+    const unlimitedMatch = feature.match(
+      /^Unlimited\s+(.+)$/i
+    );
+
+    const rawItem = managedMatch
+      ? managedMatch[2]
+      : unlimitedMatch
+        ? unlimitedMatch[1]
+        : null;
+
+    if (!rawItem) return feature;
+
+    const normalized = rawItem
+      .trim()
+      .toLowerCase()
+      .replace(/s$/, "");
+
+    const itemKeys: Record<string, FeatureKey> = {
+      trainee: "trainees",
+      client: "trainees",
+      evaluation: "evaluations",
+      "meal plan": "mealPlans",
+      "workout routine": "workoutRoutines",
+      "subscription plan": "subscriptionPlans",
+      meal: "meals",
+    };
+
+    const key = itemKeys[normalized];
+
+    if (!key) return feature;
+
+    if (managedMatch) {
+      const item = translations.managedItems?.[key];
+
+      if (!item || !translations.manage) return feature;
+
+      return translations.manage
+        .replace("{limit}", managedMatch[1])
+        .replace("{item}", item);
+    }
+
+    if (unlimitedMatch) {
+      const item = translations.items?.[key];
+
+      if (!item || !translations.unlimited) return feature;
+
+      return translations.unlimited.replace("{item}", item);
+    }
+
+    return feature;
+  }
 
   useEffect(() => {
     async function fetchPlans() {
       try {
         setLoading(true);
+        setError("");
 
-        const targetUserId = "25b0d303-4f0e-44ae-87ca-b6bd93a97664";
+        const { data, error: plansError } = await supabase.rpc(
+          "get_registration_plans"
+        );
 
-        const { data: userData, error: userError } = await supabase
-          .from("users")
-          .select("own_plans")
-          .eq("id", targetUserId)
-          .single();
+        if (plansError) throw plansError;
 
-        if (userError) throw userError;
+        const formattedPlans: PricingPlan[] = (data || []).map(
+          (plan: any) => ({
+            id: plan.id,
+            title: plan.title,
+            price: plan.price,
+            features: plan.features || [],
+            trainee_limit: plan.trainee_limit,
+            routine_limit: plan.routine_limit,
+            evaluation_limit: plan.evaluation_limit,
+            meal_plan_limit: plan.meal_plan_limit,
+            meal_limit: plan.meal_limit,
+            plan_limit: plan.plan_limit,
+            payment_method: plan.payment_method,
+            show_bank_details: plan.show_bank_details,
+          })
+        );
 
-        if (userData?.own_plans?.length > 0) {
-          const { data: plansData, error: plansError } = await supabase
-            .from("plans")
-            .select("*")
-            .in("id", userData.own_plans)
-            .order("created_at", { ascending: true });
-
-          if (plansError) throw plansError;
-
-          if (plansData) {
-            setPlans(
-              plansData.map((plan: any) => ({
-                id: plan.id,
-                title: plan.title,
-                price: plan.price,
-                features: plan.features || [],
-              }))
-            );
-          }
-        }
+        setPlans(formattedPlans);
       } catch (err) {
-        console.error("Error fetching plans:", err);
+        console.error("Error fetching pricing plans:", err);
+        setError(
+          t?.errors?.loadPlans ||
+            "Unable to load pricing plans. Please try again later."
+        );
       } finally {
         setLoading(false);
       }
@@ -75,7 +156,6 @@ export default function PricingClient({ dict }: { dict: any }) {
 
   return (
     <main className="bg-[#0b0b0b] text-white overflow-hidden">
-
       {/* Hero */}
       <section className="pt-32 px-6 text-center bg-gradient-to-b from-[#111111] to-[#0b0b0b]">
         <h1
@@ -95,9 +175,13 @@ export default function PricingClient({ dict }: { dict: any }) {
             <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-[#ff6b1a]" />
             <p className="text-gray-500">{t.loading}</p>
           </div>
+        ) : error ? (
+          <div className="text-center py-20 text-red-400">
+            {error}
+          </div>
         ) : plans.length === 0 ? (
           <div className="text-center py-20 text-gray-400">
-            No pricing plans are currently available.
+            {t.noPlans || "No pricing plans are currently available."}
           </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
@@ -117,27 +201,30 @@ export default function PricingClient({ dict }: { dict: any }) {
               >
                 <div>
                   <h3 className="text-2xl md:text-3xl font-bold mb-4">
-                    {plan.title}
+                    {translatePlanName(plan.title)}
                   </h3>
 
                   <p className="text-4xl md:text-5xl font-extrabold text-[#ff6b1a] mb-6">
                     {plan.price}
                   </p>
 
-                  <ul className="mb-8 space-y-3">
+                  <ul className="mb-8 space-y-4">
                     {plan.features.map((feature, idx) => (
                       <li
                         key={idx}
-                        className="text-gray-400 flex items-start gap-2"
+                        className="text-gray-400 flex items-start gap-3"
                       >
-                        <span className="text-[#ff6b1a] font-bold">✓</span>
-                        <span>{feature}</span>
+                        <Check
+                          size={20}
+                          className="text-[#ff6b1a] shrink-0 mt-0.5"
+                        />
+                        <span>{translateFeature(feature)}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                {/* Every plan goes to registration with its plan ID */}
+                {/* Choose plan */}
                 <LocalizedLink
                   href={`/register?plan=${encodeURIComponent(plan.id)}`}
                   className="bg-[#ff6b1a] text-black font-bold px-8 py-3 rounded-xl text-lg text-center shadow-lg hover:scale-105 hover:bg-orange-500 transition"
