@@ -1326,7 +1326,7 @@ export default function RegisterClient({ dict }: { dict: any }) {
 
                 {role === "trainer" && (
                   <div className="space-y-4">
-                    <div className="space-y-2">
+                  <div className="space-y-2">
                       <label className="text-[10px] uppercase font-black text-orange-500 tracking-widest ml-1 flex items-center gap-2">
                         <ShieldCheck size={12} />
                         {t.labels.membership}
@@ -1335,10 +1335,12 @@ export default function RegisterClient({ dict }: { dict: any }) {
 
                       {plansLoading ? (
                         <p className="text-sm text-slate-400">
-                          Loading membership plans...
+                          {t.messages.loadingPlans}
                         </p>
                       ) : plansError ? (
-                        <p className="text-sm text-red-400">{plansError}</p>
+                        <p className="text-sm text-red-400">
+                          {t.messages.plansLoadError}
+                        </p>
                       ) : availablePlans.length > 0 ? (
                         <select
                           name="selected_plan"
@@ -1350,6 +1352,7 @@ export default function RegisterClient({ dict }: { dict: any }) {
                           <option value="">
                             {t.placeholders.selectPlan}
                           </option>
+
                           {availablePlans.map((plan) => (
                             <option key={plan.id} value={plan.id}>
                               {plan.title} ({plan.price})
@@ -1358,7 +1361,7 @@ export default function RegisterClient({ dict }: { dict: any }) {
                         </select>
                       ) : (
                         <p className="text-sm text-amber-400">
-                          No membership plans are currently available.
+                          {t.messages.noPlansAvailable}
                         </p>
                       )}
                     </div>
@@ -1371,12 +1374,9 @@ export default function RegisterClient({ dict }: { dict: any }) {
                       className="input-field w-full"
                     />
 
-                    <textarea
+                 <textarea
                       name="bio"
-                      placeholder={
-                        t.placeholders?.bio ||
-                        "Short professional bio (optional)"
-                      }
+                      placeholder={t.placeholders?.bio || "Short professional bio (optional)"}
                       value={form.bio}
                       onChange={(event) =>
                         setForm((current) => ({
@@ -1387,7 +1387,6 @@ export default function RegisterClient({ dict }: { dict: any }) {
                       rows={3}
                       className="input-field w-full resize-y"
                     />
-
                     {selectedPlan && (
                       <div className="rounded-xl border border-orange-500/20 bg-orange-500/5 p-4">
                         <p className="text-[10px] uppercase tracking-widest text-slate-500 font-black">

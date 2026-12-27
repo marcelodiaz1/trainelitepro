@@ -300,6 +300,11 @@
       "uploadReceipt": "Subir imagen del comprobante",
       "receiptHint": "JPG, PNG o WEBP · Máximo 5 MB"
     },
+    "messages": {
+      "loadingPlans": "Cargando planes de membresía...",
+      "plansLoadError": "No se pudieron cargar los planes de membresía. Inténtalo de nuevo más tarde.",
+      "noPlansAvailable": "Actualmente no hay planes de membresía disponibles."
+    },
     "success": {
       "heading": "Enviado correctamente",
       "activeBody": "Tu cuenta está activa y lista para usar.",
@@ -323,6 +328,7 @@
     "signIn": "Inicia sesión",
     "roles": { "trainee": "Alumno", "trainer": "Entrenador" },
     "placeholders": {
+      "bio": "Breve descripción profesional (opcional)",
       "firstName": "Nombre",
       "lastName": "Apellido",
       "email": "Correo electrónico",

@@ -287,6 +287,11 @@
     }
   },
   "registerPage": {
+    "messages": {
+      "loadingPlans": "Loading membership plans...",
+      "plansLoadError": "Unable to load membership plans. Please try again later.",
+      "noPlansAvailable": "No membership plans are currently available."
+    },
     "payment": {
       "transferTo": "Transfer to",
       "currencyNote": "Currency: {currency}. Make sure the transferred amount matches your selected membership price, where applicable.",
@@ -375,7 +380,7 @@
     "signIn": "Sign in",
     "roles": { "trainee": "Trainee", "trainer": "Trainer" },
     "placeholders": {
-      
+      "bio": "Short professional bio (optional)",
       "country": "Country",
       "state": "State",
       "region": "Region",

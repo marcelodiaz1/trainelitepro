@@ -10,7 +10,7 @@ const MAX_RECEIPT_SIZE = 5 * 1024 * 1024;
 const MIN_PASSWORD_LENGTH = 8;
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const serviceRoleKey = process.env.SERVICE_ROLE_KEY;
 
 type RegistrationRole = "trainee" | "trainer";
 

@@ -300,6 +300,11 @@
       "uploadReceipt": "上傳轉帳收據圖片",
       "receiptHint": "JPG、PNG 或 WEBP · 最大 5 MB"
     },
+    "messages": {
+      "loadingPlans": "正在加载会员计划...",
+      "plansLoadError": "无法加载会员计划，请稍后重试。",
+      "noPlansAvailable": "目前没有可用的会员计划。"
+    },
     "success": {
       "heading": "提交成功",
       "activeBody": "您的帳戶已啟用，可以開始使用。",
@@ -323,6 +328,7 @@
     "signIn": "登录",
     "roles": { "trainee": "学员", "trainer": "教练" },
     "placeholders": {
+      "bio": "简短的个人职业介绍（选填）",
       "firstName": "名字",
       "lastName": "姓氏",
       "email": "电子邮箱地址",
