@@ -13,7 +13,6 @@ import {
   Activity,
   UtensilsCrossed,
   ClipboardList,
-  UserPlus,
   PlusCircle,
   Zap,
   ChevronRight,
@@ -47,12 +46,24 @@ interface DashboardProps {
 
 type UserRole = "admin" | "trainer" | "trainee";
 
+// SUPABASE ERROR LOGGER
+function logSupabaseError(name: string, error: any) {
+  if (!error) return;
+
+  console.error(`[DASHBOARD] ${name}`, {
+    message: error.message,
+    code: error.code,
+    details: error.details,
+    hint: error.hint,
+    status: error.status,
+  });
+}
+
 export default function Dashboard({ dict }: DashboardProps) {
   const t = dict.dashboard;
   const router = useRouter();
   const pathname = usePathname();
 
-  // Supports localized routes such as /en/dashboard or /es/dashboard.
   const locale = pathname.split("/").filter(Boolean)[0] || "en";
 
   const [role, setRole] = useState<UserRole | null>(null);
@@ -83,13 +94,19 @@ export default function Dashboard({ dict }: DashboardProps) {
         setLoading(true);
         setDashboardError("");
 
-        // 1. Verify authentication.
+        console.info("[DASHBOARD] Initialization started");
+
+        // 1. AUTHENTICATION
+
         const {
           data: { user: authUser },
           error: authError,
         } = await supabase.auth.getUser();
 
-        if (authError) throw authError;
+        if (authError) {
+          logSupabaseError("Authentication", authError);
+          throw authError;
+        }
 
         if (!authUser) {
           router.replace(`/${locale}/login`);
@@ -100,7 +117,10 @@ export default function Dashboard({ dict }: DashboardProps) {
 
         setUser(authUser);
 
-        // 2. Retrieve the user's database profile.
+        console.info("[DASHBOARD] Authenticated:", authUser.id);
+
+        // 2. USER PROFILE
+
         const {
           data: profile,
           error: profileError,
@@ -113,7 +133,7 @@ export default function Dashboard({ dict }: DashboardProps) {
           .maybeSingle();
 
         if (profileError) {
-          console.error("Profile query error:", profileError);
+          logSupabaseError("Profile query", profileError);
 
           throw new Error(
             `Unable to retrieve your profile: ${profileError.message}`
@@ -128,7 +148,8 @@ export default function Dashboard({ dict }: DashboardProps) {
 
         if (cancelled) return;
 
-        // 3. Check account approval.
+        // 3. ACCOUNT APPROVAL
+
         if (profile.status !== "active") {
           const statusMessage =
             profile.status === "pending"
@@ -137,7 +158,7 @@ export default function Dashboard({ dict }: DashboardProps) {
               ? "Your account has been blocked. Please contact support."
               : "Your account is not active. Please contact support.";
 
-          console.warn("Dashboard access denied:", {
+          console.warn("[DASHBOARD] Access denied:", {
             userId: authUser.id,
             status: profile.status,
           });
@@ -156,7 +177,8 @@ export default function Dashboard({ dict }: DashboardProps) {
           return;
         }
 
-        // 4. Resolve account role.
+        // 4. ACCOUNT ROLE
+
         const currentRole: UserRole =
           authUser.id === ADMIN_UID
             ? "admin"
@@ -174,8 +196,13 @@ export default function Dashboard({ dict }: DashboardProps) {
 
         setRole(currentRole);
 
-        // 5. TRAINER DASHBOARD.
+        console.info("[DASHBOARD] Role:", currentRole);
+
+        // 5. TRAINER DASHBOARD
+
         if (currentRole === "trainer") {
+          console.info("[DASHBOARD] Loading trainer data");
+
           const [
             routines,
             evals,
@@ -219,7 +246,23 @@ export default function Dashboard({ dict }: DashboardProps) {
 
           if (cancelled) return;
 
+          // LOG INDIVIDUAL QUERY ERRORS
+
+          logSupabaseError("Workout routines", routines.error);
+          logSupabaseError("Evaluations", evals.error);
+          logSupabaseError("Meals", meals.error);
+          logSupabaseError("Meal plans", mealPlans.error);
+          logSupabaseError("Trainees", trainees.error);
+          logSupabaseError("Sessions", sessions.error);
+
+          // TRAINER MEMBERSHIP PLAN
+
           if (profile.selected_plan) {
+            console.info(
+              "[DASHBOARD] Loading trainer plan:",
+              profile.selected_plan
+            );
+
             const {
               data: planData,
               error: planError,
@@ -230,23 +273,33 @@ export default function Dashboard({ dict }: DashboardProps) {
               .maybeSingle();
 
             if (planError) {
-              console.error("Trainer plan error:", planError);
+              logSupabaseError("Trainer membership plan", planError);
             }
 
             if (planData && !cancelled) {
               setTrainerPlan({
                 name: planData.title,
-                trainee_limit: planData.trainee_limit,
-                routine_limit: planData.routine_limit,
-                evaluation_limit: planData.evaluation_limit,
-                meal_plan_limit: planData.meal_plan_limit,
-                meal_limit: planData.meal_limit,
-                plan_limit: planData.plan_limit,
+                trainee_limit: planData.trainee_limit ?? 0,
+                routine_limit: planData.routine_limit ?? 0,
+                evaluation_limit: planData.evaluation_limit ?? 0,
+                meal_plan_limit: planData.meal_plan_limit ?? 0,
+                meal_limit: planData.meal_limit ?? 0,
+                plan_limit: planData.plan_limit ?? 0,
               });
+            } else if (!planError) {
+              console.warn(
+                "[DASHBOARD] Selected trainer plan was not found."
+              );
             }
+          } else {
+            console.warn(
+              "[DASHBOARD] Trainer has no selected membership plan."
+            );
           }
 
           if (cancelled) return;
+
+          // UPDATE STATISTICS
 
           setStats((prev) => ({
             ...prev,
@@ -260,16 +313,14 @@ export default function Dashboard({ dict }: DashboardProps) {
           setTraineesData(trainees.data || []);
           setSessionData(sessions.data || []);
 
-          if (routines.error) console.error(routines.error);
-          if (evals.error) console.error(evals.error);
-          if (meals.error) console.error(meals.error);
-          if (mealPlans.error) console.error(mealPlans.error);
-          if (trainees.error) console.error(trainees.error);
-          if (sessions.error) console.error(sessions.error);
+          console.info("[DASHBOARD] Trainer data loaded");
         }
 
-        // 6. ADMIN DASHBOARD.
+        // 6. ADMIN DASHBOARD
+
         else if (currentRole === "admin") {
+          console.info("[DASHBOARD] Loading admin data");
+
           const [trainers, allUsers, plans] = await Promise.all([
             supabase
               .from("users")
@@ -287,17 +338,9 @@ export default function Dashboard({ dict }: DashboardProps) {
 
           if (cancelled) return;
 
-          if (trainers.error) {
-            console.error("Admin trainers query:", trainers.error);
-          }
-
-          if (allUsers.error) {
-            console.error("Admin users query:", allUsers.error);
-          }
-
-          if (plans.error) {
-            console.error("Admin plans query:", plans.error);
-          }
+          logSupabaseError("Admin trainers", trainers.error);
+          logSupabaseError("Admin users", allUsers.error);
+          logSupabaseError("Admin plans", plans.error);
 
           setStats((prev) => ({
             ...prev,
@@ -306,10 +349,15 @@ export default function Dashboard({ dict }: DashboardProps) {
           }));
 
           setTraineesData(plans.data || []);
+
+          console.info("[DASHBOARD] Admin data loaded");
         }
 
-        // 7. TRAINEE DASHBOARD.
+        // 7. TRAINEE DASHBOARD
+
         else if (currentRole === "trainee") {
+          console.info("[DASHBOARD] Loading trainee data");
+
           const [routines, mealPlans, trainer] = await Promise.all([
             supabase
               .from("workout_routines")
@@ -335,17 +383,9 @@ export default function Dashboard({ dict }: DashboardProps) {
 
           if (cancelled) return;
 
-          if (routines.error) {
-            console.error("Trainee routines error:", routines.error);
-          }
-
-          if (mealPlans.error) {
-            console.error("Trainee meal plans error:", mealPlans.error);
-          }
-
-          if (trainer.error) {
-            console.error("Assigned trainer error:", trainer.error);
-          }
+          logSupabaseError("Trainee routines", routines.error);
+          logSupabaseError("Trainee meal plans", mealPlans.error);
+          logSupabaseError("Assigned trainer", trainer.error);
 
           setStats((prev) => ({
             ...prev,
@@ -355,31 +395,43 @@ export default function Dashboard({ dict }: DashboardProps) {
 
           setSessionData(routines.data || []);
           setAssignedTrainer(trainer.data);
+
+          console.info("[DASHBOARD] Trainee data loaded");
         }
+
+        console.info("[DASHBOARD] Initialization completed");
       } catch (error: any) {
-        console.error("DASHBOARD ERROR DETAILS:", {
+        console.group("[DASHBOARD] INITIALIZATION ERROR");
+
+        console.error("Original error:", error);
+
+        console.error("Error details:", {
+          name: error?.name,
           message: error?.message,
           code: error?.code,
           details: error?.details,
           hint: error?.hint,
-          name: error?.name,
+          status: error?.status,
           stack: error?.stack,
-          rawError: error,
+          stringified: JSON.stringify(
+            error,
+            Object.getOwnPropertyNames(error || {})
+          ),
         });
+
+        console.groupEnd();
 
         const errorMessage =
           error?.message ||
           error?.details ||
           error?.hint ||
           (typeof error === "string" ? error : "") ||
-          JSON.stringify(error) ||
           "An unexpected dashboard error occurred.";
 
         if (!cancelled) {
           setDashboardError(errorMessage);
         }
-      }
-finally {
+      } finally {
         if (!cancelled) {
           setLoading(false);
         }
@@ -393,12 +445,14 @@ finally {
     };
   }, [locale, router]);
 
-  // LOADING.
+  // LOADING
+
   if (loading) {
     return <LoadingScreen dict={dict} />;
   }
 
-  // ERROR.
+  // ERROR
+
   if (dashboardError) {
     return (
       <main className="min-h-screen bg-[#0b0b0b] text-white flex items-center justify-center p-6">
@@ -433,6 +487,7 @@ finally {
       <div className="p-8 flex-1 max-w-7xl w-full">
 
         {/* HEADER */}
+
         <div className="border-l-4 border-[#ff6b1a] pl-6 mb-10">
           <h1 className="text-4xl font-black uppercase italic tracking-tighter">
             {role === "trainer"
@@ -448,9 +503,13 @@ finally {
         </div>
 
         {/* TRAINER */}
+
         {role === "trainer" && (
           trainerPlan ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+              {/* ACTIVE TRAINEES - NO ACTION BUTTON */}
+
               <CapacityCard
                 title={t.cards.activeTrainees}
                 current={traineesData.length}
@@ -458,10 +517,8 @@ finally {
                 icon={Users}
                 label={t.labels.trainees}
                 tierName={trainerPlan.name}
-                actionHref="/dashboard/trainees/new"
-                actionLabel={t.actions.addTrainee}
-                actionIcon={<UserPlus size={14} />}
                 dict={dict}
+                showAction={false}
               />
 
               <CapacityCard
@@ -518,6 +575,7 @@ finally {
                 actionLabel={t.actions.new}
                 dict={dict}
               />
+
             </div>
           ) : (
             <p className="text-gray-500">
@@ -527,8 +585,10 @@ finally {
         )}
 
         {/* ADMIN */}
+
         {role === "admin" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
             <StatBox
               title={t.cards.totalTrainers}
               value={stats.totalTrainers}
@@ -540,10 +600,12 @@ finally {
               value={stats.totalUsers}
               icon={Users}
             />
+
           </div>
         )}
 
-        {/* PAYMENT APPROVALS: ADMIN AND TRAINER */}
+        {/* PAYMENT APPROVALS */}
+
         {(role === "admin" || role === "trainer") && user?.id && (
           <div className="mt-10">
             <PaymentApprovals
@@ -554,16 +616,21 @@ finally {
         )}
 
         {/* TRAINEE */}
+
         {role === "trainee" && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
             <div className="space-y-6">
+
               <section className="bg-gradient-to-br from-[#1a1a1a] to-[#111] p-8 rounded-[2.5rem] border border-white/5">
+
                 <h3 className="text-gray-500 text-[10px] font-black uppercase tracking-widest mb-4">
                   {t.cards.assignedCoach}
                 </h3>
 
                 {assignedTrainer ? (
                   <div className="flex items-center gap-4">
+
                     <div className="w-12 h-12 bg-[#ff6b1a] rounded-full flex items-center justify-center text-black font-bold">
                       {assignedTrainer.first_name?.[0]}
                     </div>
@@ -577,15 +644,18 @@ finally {
                         {assignedTrainer.email}
                       </p>
                     </div>
+
                   </div>
                 ) : (
                   <p className="text-gray-600 italic text-sm">
                     {t.actions.noTrainer}
                   </p>
                 )}
+
               </section>
 
               <div className="grid grid-cols-2 gap-4">
+
                 <StatBox
                   title={t.cards.myRoutines}
                   value={stats.routines}
@@ -597,7 +667,9 @@ finally {
                   value={stats.mealPlans}
                   icon={UtensilsCrossed}
                 />
+
               </div>
+
             </div>
 
             <DashboardList
@@ -606,14 +678,17 @@ finally {
               type="session"
               dict={dict}
             />
+
           </div>
         )}
+
       </div>
     </main>
   );
 }
 
 // STAT CARD
+
 function StatBox({ title, value, icon: Icon }: any) {
   return (
     <div className="bg-[#111] border border-white/5 p-8 rounded-[2.5rem]">
@@ -629,6 +704,7 @@ function StatBox({ title, value, icon: Icon }: any) {
 }
 
 // TRAINER CAPACITY CARD
+
 function CapacityCard({
   title,
   current,
@@ -640,6 +716,7 @@ function CapacityCard({
   actionHref,
   actionLabel,
   actionIcon,
+  showAction = true,
   dict,
 }: any) {
   const percentage =
@@ -654,14 +731,20 @@ function CapacityCard({
         isLarge ? "md:col-span-2" : ""
       }`}
     >
+
       <div className="flex justify-between items-start mb-6">
+
         <div>
           <h2
             className={`${
               isLarge ? "text-2xl" : "text-lg"
             } font-black italic uppercase tracking-tighter flex items-center gap-3`}
           >
-            <Icon className="text-[#ff6b1a]" size={isLarge ? 28 : 20} />
+            <Icon
+              className="text-[#ff6b1a]"
+              size={isLarge ? 28 : 20}
+            />
+
             {title}
           </h2>
 
@@ -672,25 +755,35 @@ function CapacityCard({
           )}
         </div>
 
-        <LocalizedLink
-          href={isAtLimit ? "/pricing" : actionHref}
-          className={`px-4 py-2 rounded-xl text-[9px] font-black uppercase flex items-center gap-2 transition-all ${
-            isAtLimit
-              ? "bg-red-500/10 text-red-500 border border-red-500/20"
-              : "bg-[#ff6b1a] text-black"
-          }`}
-        >
-          {isAtLimit ? t.actions.upgrade : actionLabel}
-          {isAtLimit ? (
-            <Zap size={14} />
-          ) : (
-            actionIcon || <PlusCircle size={14} />
-          )}
-        </LocalizedLink>
+        {showAction && (
+          <LocalizedLink
+            href={
+              isAtLimit
+                ? "/pricing"
+                : actionHref || "/pricing"
+            }
+            className={`px-4 py-2 rounded-xl text-[9px] font-black uppercase flex items-center gap-2 transition-all ${
+              isAtLimit
+                ? "bg-red-500/10 text-red-500 border border-red-500/20"
+                : "bg-[#ff6b1a] text-black"
+            }`}
+          >
+            {isAtLimit ? t.actions.upgrade : actionLabel}
+
+            {isAtLimit ? (
+              <Zap size={14} />
+            ) : (
+              actionIcon || <PlusCircle size={14} />
+            )}
+          </LocalizedLink>
+        )}
+
       </div>
 
       <div className="space-y-4">
+
         <div className="flex items-baseline gap-2">
+
           <span
             className={`${
               isLarge ? "text-6xl" : "text-4xl"
@@ -700,43 +793,55 @@ function CapacityCard({
           </span>
 
           <span className="text-gray-600 font-black uppercase italic text-sm">
-            / {limit} {label}
+            / {limit === -1 ? "∞" : limit} {label}
           </span>
+
         </div>
 
         <div className="h-2 bg-white/5 rounded-full overflow-hidden">
+
           <motion.div
             initial={{ width: 0 }}
             animate={{ width: `${percentage}%` }}
             className={`h-full rounded-full ${
-              percentage > 90 ? "bg-red-500" : "bg-[#ff6b1a]"
+              percentage > 90
+                ? "bg-red-500"
+                : "bg-[#ff6b1a]"
             }`}
           />
+
         </div>
+
       </div>
+
     </section>
   );
 }
 
 // DASHBOARD LIST
+
 function DashboardList({ title, data, type, dict }: any) {
   const t = dict.dashboard;
 
   return (
     <section className="bg-[#111] border border-white/5 p-8 rounded-[2.5rem] h-full">
+
       <h2 className="text-[10px] font-black uppercase tracking-widest mb-6 text-gray-500 flex items-center gap-2">
         <span className="w-1.5 h-1.5 bg-[#ff6b1a] rounded-full" />
         {title}
       </h2>
 
       <div className="space-y-3">
+
         {data.length > 0 ? (
           data.map((item: any, idx: number) => (
             <div
               key={idx}
               className="bg-white/5 p-4 rounded-2xl flex justify-between items-center group hover:bg-white/10 transition-all cursor-pointer"
             >
+
               <div className="flex items-center gap-4">
+
                 <div className="p-2 bg-black rounded-lg text-[#ff6b1a]">
                   {type === "session" ? (
                     <Calendar size={16} />
@@ -746,6 +851,7 @@ function DashboardList({ title, data, type, dict }: any) {
                 </div>
 
                 <div>
+
                   <p className="text-sm font-bold uppercase italic">
                     {item.first_name
                       ? `${item.first_name} ${item.last_name}`
@@ -755,13 +861,16 @@ function DashboardList({ title, data, type, dict }: any) {
                   <p className="text-[10px] text-gray-500 uppercase font-black">
                     {item.email || item.description || t.labels.details}
                   </p>
+
                 </div>
+
               </div>
 
               <ChevronRight
                 size={14}
                 className="text-gray-700 group-hover:text-[#ff6b1a]"
               />
+
             </div>
           ))
         ) : (
@@ -769,20 +878,25 @@ function DashboardList({ title, data, type, dict }: any) {
             {t.actions.noData}
           </p>
         )}
+
       </div>
+
     </section>
   );
 }
 
 // LOADING SCREEN
+
 function LoadingScreen({ dict }: { dict: any }) {
   return (
     <div className="min-h-screen bg-[#0b0b0b] flex flex-col items-center justify-center">
+
       <div className="w-12 h-12 border-t-2 border-[#ff6b1a] rounded-full animate-spin mb-4" />
 
       <p className="text-[10px] font-black uppercase tracking-widest text-gray-500">
         {dict?.dashboard?.loading || "Loading..."}
       </p>
+
     </div>
   );
 }
