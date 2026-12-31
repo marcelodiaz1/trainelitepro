@@ -101,6 +101,8 @@ export default function NewMealClient({
 
           if (
             planData &&
+            planData.meal_limit !== null &&
+            planData.meal_limit !== -1 &&
             (count || 0) >= planData.meal_limit
           ) {
             router.push(`/${lang}/pricing?reason=limit_reached`);
@@ -183,19 +185,19 @@ export default function NewMealClient({
       return {
         cal:
           acc.cal +
-          (curr.field_calories_per_100g_kcal || 0) * mult,
+          (Number(curr.field_calories_per_100g_kcal) || 0) * mult,
 
         pro:
           acc.pro +
-          (curr.field_protein_per_100g_g || 0) * mult,
+          (Number(curr.field_protein_per_100g_g) || 0) * mult,
 
         carb:
           acc.carb +
-          (curr.field_carbs_per_100g_g || 0) * mult,
+          (Number(curr.field_carbs_per_100g_g) || 0) * mult,
 
         fat:
           acc.fat +
-          (curr.field_fat_per_100g_g || 0) * mult,
+          (Number(curr.field_fat_per_100g_g) || 0) * mult,
       };
     },
     {
@@ -207,12 +209,23 @@ export default function NewMealClient({
   );
 
   // --------------------------------------------------
-  // SAVE MEAL
+  // SAVE MEAL AND INGREDIENT QUANTITIES
   // --------------------------------------------------
 
   const handleSave = async () => {
     if (!name.trim() || selectedIngredients.length === 0) {
       alert(t.validationError);
+      return;
+    }
+
+    if (
+      selectedIngredients.some(
+        (item) =>
+          !Number.isFinite(Number(item.amount)) ||
+          Number(item.amount) <= 0
+      )
+    ) {
+      alert("Please enter a valid amount for every ingredient.");
       return;
     }
 
@@ -230,7 +243,10 @@ export default function NewMealClient({
         throw new Error("User session not found. Please log in again.");
       }
 
-      // Upload image if selected
+      // --------------------------------------------------
+      // UPLOAD IMAGE IF SELECTED
+      // --------------------------------------------------
+
       if (selectedFile) {
         const fileExt = selectedFile.name.split(".").pop();
 
@@ -240,9 +256,7 @@ export default function NewMealClient({
 
         const filePath = `meal-previews/${fileName}`;
 
-        const {
-          error: uploadError,
-        } = await supabase.storage
+        const { error: uploadError } = await supabase.storage
           .from("meal-images")
           .upload(filePath, selectedFile);
 
@@ -257,15 +271,19 @@ export default function NewMealClient({
         finalImageUrl = publicUrl;
       }
 
-      // Save directly to meals.
-      // Use IDs from the existing ingredients catalog.
-      // Do NOT insert into meal_ingredients.
+      // --------------------------------------------------
+      // PREPARE MEAL DATA
+      // --------------------------------------------------
 
       const ingredientIds = selectedIngredients.map(
-        (item) => item.id
+        (item) => Number(item.id)
       );
 
-      const { error: mealError } = await supabase
+      // --------------------------------------------------
+      // STEP 1: CREATE MEAL AND GET ITS DATABASE ID
+      // --------------------------------------------------
+
+      const { data: savedMeal, error: mealError } = await supabase
         .from("meals")
         .insert({
           name: name.trim(),
@@ -278,9 +296,58 @@ export default function NewMealClient({
           total_protein: Number(totals.pro.toFixed(2)),
           total_carbs: Number(totals.carb.toFixed(2)),
           total_fat: Number(totals.fat.toFixed(2)),
-        });
+        })
+        .select("id")
+        .single();
 
       if (mealError) throw mealError;
+
+      if (!savedMeal?.id) {
+        throw new Error("The meal was created, but its ID could not be retrieved.");
+      }
+
+      // --------------------------------------------------
+      // STEP 2: SAVE INGREDIENT QUANTITIES LINKED TO THIS MEAL
+      // --------------------------------------------------
+
+      const ingredientQuantityRows = selectedIngredients.map((item) => ({
+        meal_id: savedMeal.id,
+        ingredient_tid: Number(item.id),
+        amount: Number(item.amount),
+        measure: item.measure || "g",
+        trainer_id: authUser.id,
+      }));
+
+      const {
+        error: quantitiesError,
+      } = await supabase
+        .from("meal_ingredients")
+        .insert(ingredientQuantityRows);
+
+      if (quantitiesError) {
+        console.error(
+          "Error saving meal ingredient quantities:",
+          quantitiesError
+        );
+
+        // Attempt to remove the meal if its quantities could not be saved.
+        const { error: cleanupError } = await supabase
+          .from("meals")
+          .delete()
+          .eq("id", savedMeal.id);
+
+        if (cleanupError) {
+          console.error("Could not clean up incomplete meal:", cleanupError);
+        }
+
+        throw new Error(
+          `The ingredient quantities could not be saved: ${quantitiesError.message}`
+        );
+      }
+
+      // --------------------------------------------------
+      // SUCCESS
+      // --------------------------------------------------
 
       router.push(`/${lang}/dashboard/meals`);
       router.refresh();

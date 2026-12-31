@@ -198,7 +198,7 @@ export default function Dashboard({ dict }: DashboardProps) {
 
         console.info("[DASHBOARD] Role:", currentRole);
 
-        // 5. TRAINER DASHBOARD
+        // 5. TRAINER DASHBOARD 
 
         if (currentRole === "trainer") {
           console.info("[DASHBOARD] Loading trainer data");
@@ -209,7 +209,6 @@ export default function Dashboard({ dict }: DashboardProps) {
             meals,
             mealPlans,
             trainees,
-            sessions,
           ] = await Promise.all([
             supabase
               .from("workout_routines")
@@ -236,12 +235,6 @@ export default function Dashboard({ dict }: DashboardProps) {
               .select("*")
               .eq("role", "trainee")
               .eq("trainer_id", authUser.id),
-
-            supabase
-              .from("sessions")
-              .select("*")
-              .eq("trainer_id", authUser.id)
-              .limit(3),
           ]);
 
           if (cancelled) return;
@@ -253,7 +246,6 @@ export default function Dashboard({ dict }: DashboardProps) {
           logSupabaseError("Meals", meals.error);
           logSupabaseError("Meal plans", mealPlans.error);
           logSupabaseError("Trainees", trainees.error);
-          logSupabaseError("Sessions", sessions.error);
 
           // TRAINER MEMBERSHIP PLAN
 
@@ -311,7 +303,6 @@ export default function Dashboard({ dict }: DashboardProps) {
           }));
 
           setTraineesData(trainees.data || []);
-          setSessionData(sessions.data || []);
 
           console.info("[DASHBOARD] Trainer data loaded");
         }
